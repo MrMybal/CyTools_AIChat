@@ -180,10 +180,10 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
-      "revision": "622cbe034ad452ba",
+      "revision": "9e3247c20a7774f1",
       "locale": "en",
-      "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_AIChat.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>Remote providers do not require a GPU. Local GGUF models use the selected llama.cpp CPU or CUDA engine. Dictation and speech synthesis have separate installation steps in Speech; a chat model does not install them.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n",
-      "text": "Start the application # Open CyTools_AIChat.exe on Windows. If the private runtime is missing, follow the installation steps in Features and installation . Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation. Engines and models # Remote providers do not require a GPU. Local GGUF models use the selected llama.cpp CPU or CUDA engine. Dictation and speech synthesis have separate installation steps in Speech; a chat model does not install them. Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings. Storage # Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.",
+      "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_AIChat.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>Remote providers do not require a GPU. Local GGUF models use the selected llama.cpp CPU or CUDA engine. Dictation and speech synthesis have separate installation steps in Speech; a chat model does not install them.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n<h2 id=\"shared-models\">Shared models with CyModelHub<a class=\"heading-anchor\" href=\"#/en/installation/shared-models\" aria-label=\"Link to Shared models with CyModelHub\">#</a></h2><p>Install <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> separately to share\nmodels on this computer. At startup the application registers the persistent models\nit detects. A compatible, verified model can be used at its existing location.\nOpen <strong>Options → Shared models</strong> to see the last synchronization, review errors\nor refresh the catalogue. Existing models remain usable when the Hub is unavailable.</p>\n<p>Through CLI/MCP, use <code>model_hub_sync_status</code> to read the report, <code>model_hub_sync</code>\nto refresh and <code>model_hub_check</code> to check a model&#39;s availability and integrity.</p>\n",
+      "text": "Start the application # Open CyTools_AIChat.exe on Windows. If the private runtime is missing, follow the installation steps in Features and installation . Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation. Engines and models # Remote providers do not require a GPU. Local GGUF models use the selected llama.cpp CPU or CUDA engine. Dictation and speech synthesis have separate installation steps in Speech; a chat model does not install them. Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings. Storage # Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models. Shared models with CyModelHub # Install CyModelHub separately to share models on this computer. At startup the application registers the persistent models it detects. A compatible, verified model can be used at its existing location. Open Options → Shared models to see the last synchronization, review errors or refresh the catalogue. Existing models remain usable when the Hub is unavailable. Through CLI/MCP, use model_hub_sync_status to read the report, model_hub_sync to refresh and model_hub_check to check a model's availability and integrity.",
       "headings": [
         {
           "id": "start",
@@ -199,6 +199,11 @@
           "id": "storage",
           "text": "Storage",
           "level": 2
+        },
+        {
+          "id": "shared-models",
+          "text": "Shared models with CyModelHub",
+          "level": 2
         }
       ],
       "anchors": [],
@@ -206,7 +211,8 @@
       "code": "",
       "assets": [],
       "links": [
-        "#/en/guide-readme"
+        "#/en/guide-readme",
+        "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide"
     },
@@ -2249,10 +2255,10 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
-      "sourceRevision": "622cbe034ad452ba",
+      "sourceRevision": "9e3247c20a7774f1",
       "locale": "fr",
-      "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_AIChat.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>Les fournisseurs distants ne nécessitent pas de GPU. Les modèles GGUF locaux utilisent le moteur llama.cpp CPU ou CUDA choisi. La dictée et la synthèse vocale s’installent séparément dans Speech ; installer un modèle de discussion ne les installe pas.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n",
-      "text": "Démarrer l’application # Ouvrez CyTools_AIChat.exe sous Windows. Si l’environnement privé manque, suivez Fonctions et installation . Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable. Moteurs et modèles # Les fournisseurs distants ne nécessitent pas de GPU. Les modèles GGUF locaux utilisent le moteur llama.cpp CPU ou CUDA choisi. La dictée et la synthèse vocale s’installent séparément dans Speech ; installer un modèle de discussion ne les installe pas. Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération. Stockage # Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.",
+      "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_AIChat.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>Les fournisseurs distants ne nécessitent pas de GPU. Les modèles GGUF locaux utilisent le moteur llama.cpp CPU ou CUDA choisi. La dictée et la synthèse vocale s’installent séparément dans Speech ; installer un modèle de discussion ne les installe pas.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n<h2 id=\"shared-models\">Modèles partagés avec CyModelHub<a class=\"heading-anchor\" href=\"#/fr/installation/shared-models\" aria-label=\"Lien vers Modèles partagés avec CyModelHub\">#</a></h2><p>Installez <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> séparément pour partager\nles modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles\npersistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son\nemplacement actuel. Ouvrez <strong>Options → Modèles partagés</strong> pour consulter la dernière\nsynchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants\nrestent utilisables si le Hub est indisponible.</p>\n<p>Dans la CLI ou via MCP, utilisez <code>model_hub_sync_status</code> pour consulter le résultat,\n<code>model_hub_sync</code> pour actualiser et <code>model_hub_check</code> pour vérifier la disponibilité\net l’intégrité d’un modèle.</p>\n",
+      "text": "Démarrer l’application # Ouvrez CyTools_AIChat.exe sous Windows. Si l’environnement privé manque, suivez Fonctions et installation . Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable. Moteurs et modèles # Les fournisseurs distants ne nécessitent pas de GPU. Les modèles GGUF locaux utilisent le moteur llama.cpp CPU ou CUDA choisi. La dictée et la synthèse vocale s’installent séparément dans Speech ; installer un modèle de discussion ne les installe pas. Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération. Stockage # Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants. Modèles partagés avec CyModelHub # Installez CyModelHub séparément pour partager les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son emplacement actuel. Ouvrez Options → Modèles partagés pour consulter la dernière synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants restent utilisables si le Hub est indisponible. Dans la CLI ou via MCP, utilisez model_hub_sync_status pour consulter le résultat, model_hub_sync pour actualiser et model_hub_check pour vérifier la disponibilité et l’intégrité d’un modèle.",
       "headings": [
         {
           "id": "start",
@@ -2268,6 +2274,11 @@
           "id": "storage",
           "text": "Stockage",
           "level": 2
+        },
+        {
+          "id": "shared-models",
+          "text": "Modèles partagés avec CyModelHub",
+          "level": 2
         }
       ],
       "anchors": [],
@@ -2275,10 +2286,11 @@
       "code": "",
       "assets": [],
       "links": [
-        "#/fr/guide-readme"
+        "#/fr/guide-readme",
+        "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide",
-      "revision": "6e91b27155ac"
+      "revision": "efe091af24f7"
     },
     {
       "id": "licenses",
