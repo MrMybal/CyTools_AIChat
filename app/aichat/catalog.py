@@ -63,11 +63,29 @@ def entry(identifier):
     return found
 
 
-def directory(identifier):
+def private_directory(identifier):
     info = entry(identifier)
     if info['kind'] in SPEECH_KINDS:
         return paths.SPEECH_MODELS / identifier
     return (paths.LORA_MODELS if info['kind'] == 'lora' else paths.LLM_MODELS) / identifier
+
+
+def directory(identifier):
+    from shared_models import assets
+    from cytools_core.model_assets import present
+    info = entry(identifier)
+    local = private_directory(identifier)
+    contract = hub_package(identifier, info)
+    if info.get('archive') or present(local, contract['files']):
+        return local
+    return assets.shared_root(contract) or local
+
+
+def hub_package(identifier, info):
+    from cytools_core.model_assets import package
+    entries = info['files']
+    return package(info['name'], entries, repository=info.get('repo', ''),
+                   revision=info.get('revision', ''), entry=info['files'][0]['name'] if info['kind'] not in SPEECH_KINDS else '')
 
 
 def file_path(identifier):
@@ -96,6 +114,9 @@ def installed(identifier, verify=False, cancellation=None):
     info = kinds().get(identifier)
     if not info:
         return False
+    root = directory(identifier)
+    if root != private_directory(identifier):
+        return True  # exact contract verified by CyModelHub
     for item in info['files']:
         path = directory(identifier) / item['name']
         if not path.is_file() or path.stat().st_size != item['size']:
@@ -158,6 +179,8 @@ def url_for(info, item):
 def install(context, identifier, accept_license=False, token=''):
     """Download and verify one catalogue entry. `token` never reaches argv or a log."""
     info = entry(identifier)
+    if directory(identifier) != private_directory(identifier):
+        return status(identifier)
     if not accept_license and not licence_accepted(identifier):
         raise CyToolError('LicenseAcceptanceRequired',
                           'Accept the licence of %s personally before downloading it.' % info['name'],
@@ -171,7 +194,7 @@ def install(context, identifier, accept_license=False, token=''):
     headers = {'Authorization': 'Bearer ' + token} if token else None
     for item in info['files']:
         context.cancellation.check()
-        DownloadManager(directory(identifier)).download(
+        DownloadManager(private_directory(identifier)).download(
             item['name'], url_for(info, item),
             sha256=item['sha256'], size=item['size'],
             revision=item.get('revision', info['revision']),
@@ -182,7 +205,7 @@ def install(context, identifier, accept_license=False, token=''):
         done += item['size']
     context.progress(98, currentStep='Verifying %s' % info['name'])
     for item in info['files']:
-        path = directory(identifier) / item['name']
+        path = private_directory(identifier) / item['name']
         actual = digest(path, context.cancellation)
         if actual != item['sha256']:
             raise CyToolError('IntegrityFailure',
@@ -194,6 +217,8 @@ def install(context, identifier, accept_license=False, token=''):
     write_json(paths.SETTINGS / ('license-%s.json' % identifier),
                {'accepted': True, 'license': info.get('license', ''), 'revision': info['revision']})
     context.progress(100, currentStep='Installed')
+    from cytools_core.model_assets import refresh
+    refresh(context)
     return status(identifier)
 
 
@@ -203,7 +228,7 @@ def repair(context, identifier):
     removed = []
     for item in info['files']:
         context.cancellation.check()
-        path = directory(identifier) / item['name']
+        path = private_directory(identifier) / item['name']
         if not path.is_file():
             continue
         if path.stat().st_size != item['size'] or digest(path, context.cancellation) != item['sha256']:
@@ -218,13 +243,13 @@ def uninstall(identifier):
     info = entry(identifier)
     removed = []
     for item in info['files']:
-        path = directory(identifier) / item['name']
+        path = private_directory(identifier) / item['name']
         if path.is_file():
             path.unlink()
             receipt_path(path).unlink(missing_ok=True)
             removed.append(item['name'])
     # What the speech engine unpacked from an archive goes with the archive.
-    unpacked = directory(identifier) / info['unpack'] if info.get('unpack') else None
+    unpacked = private_directory(identifier) / info['unpack'] if info.get('unpack') else None
     if unpacked is not None and unpacked.is_dir():
         shutil.rmtree(unpacked)
         removed.append(info['unpack'] + '/')

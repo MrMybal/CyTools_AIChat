@@ -1,5 +1,10 @@
 # CyTools AIChat — notes de version
 
+## 0.2.5
+
+Enregistre les modèles locaux dans CyModelHub au démarrage et réutilise les chemins partagés vérifiés.
+
+
 [English](VERSION.md) · [README](README.fr.md)
 
 ## Application publiée
