@@ -117,14 +117,10 @@ def draw_readiness(status):
     engines = status.get('engines') or {}
     models = status.get('models', [])
     missing = []
-    if (status.get('settings') or {}).get('asrEngine') == 'zml':
-        if not (status.get('zml') or {}).get('models'):
-            missing.append(tr('a configured Phonon ZML model'))
-    else:
-        if not (engines.get('stt') or {}).get('installed'):
-            missing.append(tr('the speech-to-text environment'))
-        if not any(row['kind'] == 'stt' and row['installed'] for row in models):
-            missing.append(tr('a speech-to-text model'))
+    if not (engines.get('stt') or {}).get('installed'):
+        missing.append(tr('the speech-to-text environment'))
+    if not any(row['kind'] == 'stt' and row['installed'] for row in models):
+        missing.append(tr('a speech-to-text model'))
     if not (engines.get('tts') or {}).get('installed'):
         missing.append(tr('the voice environment'))
     if not any(row['kind'] == 'tts' and row['installed'] and not row.get('component') for row in models):
@@ -147,28 +143,12 @@ def draw_settings(interface, status):
     changes = {}
     if not cyui.begin_properties('##speech-settings'):
         return
-    cyui.property(tr('Transcription engine'))
-    engines = {'pytorch': 'PyTorch (CPU)', 'zml': 'Phonon (ZML)'}
-    changed, engine = combo('##asr-engine', list(engines), settings.get('asrEngine', 'pytorch'), engines.get)
+    cyui.property(tr('Speech to text'), tr('Automatic picks Parakeet for French and other '
+                                                'languages, Phonon-2 for English.'))
+    changed, value = combo('##stt-model', stt, settings.get('sttModel', ''),
+                           lambda item: names.get(item, automatic))
     if changed:
-        changes['asr_engine'] = engine
-    if engine == 'zml':
-        cyui.property(tr('Speech to text'), tr('Use a model from CYTOOLS_PHONON_ZML_CONFIG.'))
-        available = [''] + (status.get('zml') or {}).get('models', [])
-        selected = settings.get('sttZmlModel', '')
-        if selected not in available:
-            available.append(selected)
-        changed, value = combo('##stt-zml-model', available, selected,
-                               lambda item: item or automatic)
-        if changed:
-            changes['stt_zml_model'] = value
-    else:
-        cyui.property(tr('Speech to text'), tr('Automatic picks Parakeet for French and other '
-                                                    'languages, Phonon-2 for English.'))
-        changed, value = combo('##stt-model', stt, settings.get('sttModel', ''),
-                               lambda item: names.get(item, automatic))
-        if changed:
-            changes['stt_model'] = value
+        changes['stt_model'] = value
     cyui.property(tr('Voice model'))
     changed, model = combo('##tts-model', tts, settings.get('ttsModel', ''),
                            lambda item: names.get(item, automatic))
@@ -210,21 +190,18 @@ def draw_settings(interface, status):
     if changed:
         changes['auto_read'] = value
     cyui.property(tr('Show the words while I speak'),
-                  tr('The sentence being spoken may still change; it is fixed at the next '
-                     'pause. Off: the words appear once you stop.'))
-    live = settings.get('liveZmlDictation', False) if engine == 'zml' else settings.get('liveDictation', True)
-    changed, value = cyui.toggle_switch('##live-dictation', bool(live))
+                      tr('The sentence being spoken may still change; it is fixed at the next '
+                         'pause. Off: the words appear once you stop.'))
+    changed, value = cyui.toggle_switch('##live-dictation', bool(settings.get('liveDictation', True)))
     if changed:
-        changes['live_zml_dictation' if engine == 'zml' else 'live_dictation'] = value
+        changes['live_dictation'] = value
     cyui.property(tr('Microphone'))
     draw_microphone(interface)
     cyui.end_properties()
     if changes:
-        names_map = {'asr_engine': 'asrEngine', 'stt_zml_model': 'sttZmlModel',
-                     'stt_model': 'sttModel', 'tts_model': 'ttsModel', 'voice': 'voice',
+        names_map = {'stt_model': 'sttModel', 'tts_model': 'ttsModel', 'voice': 'voice',
                      'language': 'language', 'speed': 'speed', 'tts_device': 'ttsDevice',
-                     'auto_read': 'autoRead', 'live_dictation': 'liveDictation',
-                     'live_zml_dictation': 'liveZmlDictation'}
+                     'auto_read': 'autoRead', 'live_dictation': 'liveDictation'}
         for key, value in changes.items():
             settings[names_map[key]] = value
         start(interface, 'settings', 'speech_settings', changes)

@@ -28,8 +28,6 @@ AUDIO_SUFFIXES = ('.wav', '.flac', '.ogg', '.mp3')
 F5_EXAMPLE_TEXT = 'Some call me nature, others call me mother nature.'
 
 DEFAULT_SETTINGS = {
-    'asrEngine': 'pytorch',
-    'sttZmlModel': '',
     'sttModel': '',            # empty: the best installed model for the language
     'ttsModel': '',            # empty: the first installed voice model
     'voice': '',               # empty: a sensible default for the chosen model
@@ -37,7 +35,6 @@ DEFAULT_SETTINGS = {
     'speed': 1.0,
     'ttsDevice': 'auto',       # auto: CUDA when the voice environment has it
     'autoRead': False,         # read every new reply aloud in the window
-    'liveZmlDictation': False,  # chosen separately from PyTorch live dictation
     'liveDictation': True,     # show the words in the message box while speaking
 }
 
@@ -59,8 +56,6 @@ def configure(**changes):
     for key, value in changes.items():
         if key in DEFAULT_SETTINGS and value is not None:
             current[key] = value
-    if current['asrEngine'] not in ('pytorch', 'zml'):
-        raise CyToolError('InvalidParameters', 'The transcription engine is pytorch or zml.')
     current['speed'] = min(2.0, max(0.5, float(current['speed'] or 1.0)))
     if current['language'] not in ('auto', '') and not re.fullmatch(r'[a-z]{2}(-[a-z]{2})?',
                                                                      current['language']):

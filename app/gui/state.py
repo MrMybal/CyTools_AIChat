@@ -242,43 +242,29 @@ class Interface:
         if self.recorder.recording or self.dictation_key(tab) in self.speech_jobs:
             return
         live = None
-        engine = self.speech_settings.get('asrEngine', 'pytorch')
-        live_enabled = self.speech_settings.get('liveZmlDictation', False) if engine == 'zml' \
-            else self.speech_settings.get('liveDictation', True)
-        if live_enabled:
+        if self.speech_settings.get('liveDictation', True):
             live = paths.INPUTS / 'dictation' / ('live-%s.pcm' % uuid.uuid4().hex[:16])
         if not self.recorder.start('dictation', 120.0, self.microphone, live=live):
             tab.error = self.recorder.error
             return
         self.dictation_tab = tab.id
-        self.dictation_engine = engine
         tab.error = ''
         if live is not None:
             tab.dictation_prefix = tab.input
             self.submit_speech(self.dictation_key(tab), 'transcribe_live',
-                               {'stream': live.name, 'rate': self.recorder.rate, 'asr_engine': engine},
+                               {'stream': live.name, 'rate': self.recorder.rate},
                                tab=tab.id, purpose='live')
             if self.dictation_key(tab) not in self.speech_jobs:
-                self.discard_live_dictation()
-
-    def discard_live_dictation(self):
-        capture = self.recorder.live
-        self.recorder.live = None
-        self.recorder.stop(keep=False)
-        if capture is not None:
-            capture.unlink(missing_ok=True)
-            capture.with_name(capture.name + '.done').unlink(missing_ok=True)
+                self.recorder.stop(keep=False)
 
     def stop_dictation(self, tab):
-        if self.dictation_key(tab) in self.speech_jobs:
-            self.recorder.stop(keep=False)
-            return
         audio = self.recorder.stop()
+        if self.dictation_key(tab) in self.speech_jobs:
+            return              # the live job reads what remains and returns the whole text
         if not audio:
             tab.error = 'Nothing was recorded: the recording was too short.'
             return
-        self.submit_speech(self.dictation_key(tab), 'transcribe',
-                           {'audio': audio, 'asr_engine': self.dictation_engine},
+        self.submit_speech(self.dictation_key(tab), 'transcribe', {'audio': audio},
                            tab=tab.id, purpose='dictation')
 
     def apply_dictation(self, event):
@@ -374,10 +360,6 @@ class Interface:
             for leftover in (paths.SPEECH / 'pieces').glob('job-%s-*.wav' % job['jobId']):
                 leftover.unlink(missing_ok=True)
             tab = self.find(entry.get('tab', ''))
-            if (job['state'] in ('Cancelled', 'Failed') and entry['purpose'] == 'live'
-                    and self.recorder.recording and self.recorder.purpose == 'dictation'
-                    and getattr(self, 'dictation_tab', '') == entry.get('tab')):
-                self.discard_live_dictation()
             if job['state'] == 'Cancelled' or entry.get('stopped'):
                 continue
             if job['state'] == 'Failed':
