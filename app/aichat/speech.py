@@ -20,7 +20,7 @@ from pathlib import Path
 
 from cytools_core import CyToolError
 
-from . import catalog, credentials, paths, speech_env, speech_text, voices
+from . import catalog, credentials, paths, phonon_zml, speech_env, speech_text, voices
 from .resident import attach_job_object
 
 START_TIMEOUT = 180.0
@@ -295,6 +295,7 @@ class Speech:
     def __init__(self, runtime):
         self.runtime = runtime
         self.workers = {'stt': SpeechWorker(runtime, 'stt'), 'tts': SpeechWorker(runtime, 'tts')}
+        self.zml = phonon_zml.Transcriber(runtime)
         self._speakers = None
 
     def close(self):
@@ -310,6 +311,7 @@ class Speech:
         return {'engines': speech_env.statuses(),
                 'models': [row for row in listing if row['kind'] in catalog.SPEECH_KINDS],
                 'workers': {name: worker.health() for name, worker in self.workers.items()},
+                'zml': phonon_zml.status(),
                 'settings': voices.settings()}
 
     # ------------------------------------------------------------------ model choice
@@ -351,7 +353,11 @@ class Speech:
 
     # ------------------------------------------------------------------ speech to text
 
-    def transcribe(self, context, audio, model='', language=''):
+    def transcribe(self, context, audio, model='', language='', asr_engine=''):
+        settings = voices.settings()
+        if (asr_engine or settings['asrEngine']) == 'zml':
+            return self.zml.transcribe(context, audio, model or settings['sttZmlModel'],
+                                       language or settings['language'])
         identifier = self.stt_model(model, language)
         info = catalog.entry(identifier)
         worker = self.workers['stt']
@@ -370,74 +376,107 @@ class Speech:
     # ------------------------------------------------------------------ live dictation
 
     def transcribe_live(self, context, stream, done, rate, model='', language='',
-                        max_seconds=600.0):
-        """Transcribe a recording while it is being made, publishing the text as it grows.
+                        max_seconds=600.0, asr_engine=''):
+        """Publish committed and partial text while the desktop records mono PCM."""
+        settings = voices.settings()
+        segment = context.path('work/segment.wav')
+        try:
+            deadline = time.monotonic() + 10.0
+            while not stream.is_file():
+                if time.monotonic() > deadline:
+                    raise CyToolError('NotFound', 'The live recording never started.')
+                context.cancellation.sleep(0.1)
 
-        The window appends 16-bit PCM to `stream` as the microphone delivers it and creates
-        `done` when the user stops. The audio is cut into segments at pauses: a closed segment
-        is transcribed once and its words are final; the open one, the sentence being spoken,
-        is transcribed again whenever enough new audio has arrived, so its words may still
-        change. Each pass publishes a `DictationPartial` event; the job returns the whole text.
-        """
+            if (asr_engine or settings['asrEngine']) == 'zml':
+                with self.zml.live(context, model or settings['sttZmlModel'],
+                                   language or settings['language']) as launcher:
+                    result = self._follow_dictation(context, stream, done, rate, max_seconds,
+                                                    segment, launcher.transcribe)
+                result.update(model=launcher.identifier, loadSeconds=launcher.load_seconds, asrEngine='zml')
+                if launcher.placement is not None:
+                    result['placement'] = launcher.placement
+                return result
+
+            identifier = self.stt_model(model, language)
+            info = catalog.entry(identifier)
+            worker = self.workers['stt']
+            worker.reserve_for(identifier, 'cpu', info.get('ramGiB', 5), 0)
+            request = {'model': identifier, 'format': info['format'],
+                       'directory': str(catalog.directory(identifier)), 'device': 'cpu',
+                       'archive': info.get('archive', ''), 'unpack': info.get('unpack', ''),
+                       'containerSha256': info.get('containerSha256', '')}
+            context.progress(5, currentStep='Loading %s' % info['name'])
+            load = worker.call(context, dict(request, command='load_stt')).get('loadSeconds', 0.0)
+            worker.loaded = (identifier, 'cpu')
+
+            def read_segment(path):
+                return worker.call(context, dict(request, command='transcribe', audio=str(path)))['text'].strip()
+
+            result = self._follow_dictation(context, stream, done, rate, max_seconds, segment, read_segment)
+            return dict(result, model=identifier, loadSeconds=load)
+        finally:
+            for path in (segment, stream, done):
+                try:
+                    path.unlink(missing_ok=True)
+                except OSError as exc:
+                    context.log(f'Could not remove temporary dictation file {path.name}: {exc}', level='Warning')
+
+    @staticmethod
+    def _follow_dictation(context, stream, done, rate, max_seconds, segment, read_segment):
         import numpy as np
-        identifier = self.stt_model(model, language)
-        info = catalog.entry(identifier)
-        worker = self.workers['stt']
-        worker.reserve_for(identifier, 'cpu', info.get('ramGiB', 5), 0)
-        segment_file = context.path('work/segment.wav')
-        segment_file.parent.mkdir(parents=True, exist_ok=True)
 
         def decode(audio):
-            write_pcm_wav(segment_file, audio, rate)
-            result = worker.call(context, {
-                'command': 'transcribe', 'model': identifier, 'format': info['format'],
-                'directory': str(catalog.directory(identifier)), 'audio': str(segment_file),
-                'device': 'cpu', 'archive': info.get('archive', ''),
-                'unpack': info.get('unpack', ''),
-                'containerSha256': info.get('containerSha256', '')})
-            worker.loaded = (identifier, 'cpu')
-            return result['text'].strip()
+            write_pcm_wav(segment, audio, rate)
+            return read_segment(segment)
 
-        context.progress(5, currentStep='Loading %s' % info['name'])
-        # The model loads while the user starts talking; the first pass then catches up with
-        # everything said so far, since the open sentence is always transcribed whole.
-        load = worker.call(context, {
-            'command': 'load_stt', 'model': identifier, 'format': info['format'],
-            'directory': str(catalog.directory(identifier)), 'device': 'cpu',
-            'archive': info.get('archive', ''), 'unpack': info.get('unpack', ''),
-            'containerSha256': info.get('containerSha256', '')}).get('loadSeconds', 0.0)
-        worker.loaded = (identifier, 'cpu')
-        deadline = time.monotonic() + 10.0
-        while not stream.is_file():
-            if time.monotonic() > deadline:
-                raise CyToolError('NotFound', 'The live recording never started.')
-            context.cancellation.sleep(0.1)
+        def read_window(offset, count):
+            with stream.open('rb') as source:
+                source.seek(2 * offset)
+                raw = source.read(2 * count)
+            if len(raw) != 2 * count:
+                raise CyToolError('InvalidInput', 'The live recording changed while it was being read.')
+            return np.frombuffer(raw, dtype='<i2').astype(np.float32) / 32768.0
+
         committed, partial = [], ''
         offset = examined = passes = 0
         started = time.monotonic()
+        window = int(rate * MAX_SEGMENT_SECONDS)
         while True:
+            context.cancellation.check()
             finished = done.is_file()
-            raw = stream.read_bytes()
-            audio = np.frombuffer(raw[:len(raw) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
-            active = audio[offset:]
-            if finished or len(active) - examined >= rate * LIVE_STEP:
+            total = stream.stat().st_size // 2
+            if total > max_seconds * rate:
+                raise CyToolError('Timeout', 'The live recording exceeds the requested duration.')
+            if finished or total - offset - examined >= rate * LIVE_STEP:
+                # If audio accumulated during loading, resolve it in bounded windows.
+                while total - offset > window:
+                    active = read_window(offset, window)
+                    cut = segment_end(active, rate) or len(active)
+                    if has_speech(active[:cut], rate):
+                        words = decode(active[:cut])
+                        if words:
+                            committed.append(words)
+                    offset += cut
+                    partial = ''
+
+                active = read_window(offset, total - offset)
                 cut = None if finished else segment_end(active, rate)
                 if cut:
                     words = decode(active[:cut])
                     if words:
                         committed.append(words)
                     offset += cut
-                    active = audio[offset:]
+                    active = active[cut:]
                     partial = ''
-                partial = decode(active) if has_speech(active, rate, finished) else partial
+                if has_speech(active, rate, finished):
+                    partial = decode(active)
                 examined = len(active)
                 passes += 1
                 context.emit('DictationPartial', {
                     'text': ' '.join(committed + ([partial] if partial else [])),
                     'committed': ' '.join(committed), 'partial': partial,
-                    'audioSeconds': round(len(audio) / float(rate), 2), 'final': finished})
-                context.progress(min(95, 10 + int(len(audio) / float(rate))),
-                                 currentStep='Listening')
+                    'audioSeconds': round(total / rate, 2), 'final': finished})
+                context.progress(min(95, 10 + int(total / rate)), currentStep='Listening')
             if finished:
                 if partial:
                     committed.append(partial)
@@ -446,11 +485,8 @@ class Speech:
                 raise CyToolError('Timeout', 'The live dictation ran longer than %d seconds.'
                                   % int(max_seconds))
             context.cancellation.sleep(LIVE_POLL)
-        for path in (stream, done):
-            path.unlink(missing_ok=True)
-        return {'text': ' '.join(committed), 'model': identifier,
-                'audioSeconds': round(len(audio) / float(rate), 2), 'passes': passes,
-                'seconds': round(time.monotonic() - started, 2), 'loadSeconds': load}
+        return {'text': ' '.join(committed), 'audioSeconds': round(total / rate, 2),
+                'passes': passes, 'seconds': round(time.monotonic() - started, 2)}
 
     # ------------------------------------------------------------------ voices
 

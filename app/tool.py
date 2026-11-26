@@ -271,9 +271,11 @@ def create_runtime(data_dir, **options):
         return speech_env.remove(parameters['engine'])
 
     def speech_settings(context, parameters):
-        names = {'stt_model': 'sttModel', 'tts_model': 'ttsModel', 'voice': 'voice',
+        names = {'asr_engine': 'asrEngine', 'stt_zml_model': 'sttZmlModel',
+                 'stt_model': 'sttModel', 'tts_model': 'ttsModel', 'voice': 'voice',
                  'language': 'language', 'speed': 'speed', 'tts_device': 'ttsDevice',
-                 'auto_read': 'autoRead', 'live_dictation': 'liveDictation'}
+                 'auto_read': 'autoRead', 'live_dictation': 'liveDictation',
+                 'live_zml_dictation': 'liveZmlDictation'}
         return {'settings': voices.configure(**{names[key]: value
                                                 for key, value in parameters.items()
                                                 if key in names})}
@@ -281,7 +283,8 @@ def create_runtime(data_dir, **options):
     def transcribe(context, parameters):
         snapshot = audio_input(context, parameters['audio'])
         return speech_engines.transcribe(context, snapshot, parameters.get('model', ''),
-                                         parameters.get('language', ''))
+                                         parameters.get('language', ''),
+                                         parameters.get('asr_engine', ''))
 
     def transcribe_live(context, parameters):
         # Only a recording the window is writing in data/inputs/dictation can be followed:
@@ -293,7 +296,7 @@ def create_runtime(data_dir, **options):
         return speech_engines.transcribe_live(
             context, folder / name, folder / (name + '.done'), int(parameters['rate']),
             parameters.get('model', ''), parameters.get('language', ''),
-            float(parameters.get('max_seconds') or 600))
+            float(parameters.get('max_seconds') or 600), parameters.get('asr_engine', ''))
 
     def speak(context, parameters):
         text = str(parameters.get('text') or '')

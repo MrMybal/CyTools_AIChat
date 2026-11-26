@@ -9390,5 +9390,17 @@
   "The manual opens locally in your browser and works offline.": {
     "en": "The manual opens locally in your browser and works offline.",
     "fr": "Le manuel s’ouvre localement dans le navigateur et fonctionne hors ligne."
+  },
+  "Transcription engine": {
+    "en": "Transcription engine",
+    "fr": "Moteur de transcription"
+  },
+  "Use a model from CYTOOLS_PHONON_ZML_CONFIG.": {
+    "en": "Use a model from CYTOOLS_PHONON_ZML_CONFIG.",
+    "fr": "Utilisez un modèle déclaré dans CYTOOLS_PHONON_ZML_CONFIG."
+  },
+  "a configured Phonon ZML model": {
+    "en": "a configured Phonon ZML model",
+    "fr": "un modèle Phonon ZML configuré"
   }
 }

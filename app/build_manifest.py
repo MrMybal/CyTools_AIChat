@@ -435,6 +435,8 @@ def operations():
 
 
 def speech_operations():
+    selection = {'type': 'string', 'enum': ['', 'pytorch', 'zml'], 'default': '',
+                 'description': 'Transcription engine. Empty uses speech_settings.'}
     voice_row = {'type': 'object', 'description': 'id, name, kind (recorded, sample, studio), '
                                                   'language, transcript, clip, families.'}
     return [
@@ -446,6 +448,7 @@ def speech_operations():
                      'models': {'type': 'array', 'items': {'type': 'object'},
                                 'description': 'Speech catalogue rows (kinds stt and tts).'},
                      'workers': {'type': 'object', 'description': 'Running speech workers.'},
+                     'zml': {'type': 'object', 'description': 'Local Phonon ZML models and deployment state.'},
                      'settings': {'type': 'object', 'description': 'Speech settings.'}},
             cancel=False),
         operation(
@@ -473,7 +476,10 @@ def speech_operations():
         operation(
             'speech_settings', 'Speech settings',
             'Read or change the speech preferences. A field left out keeps its value.',
-            {'stt_model': string('Speech-to-text model id. Empty picks the best installed one.'),
+            {'asr_engine': {'type': 'string', 'enum': ['pytorch', 'zml']},
+             'stt_zml_model': {'type': 'string', 'enum': ['', 'phonon-2', 'phonon-2.5', 'phonon-2.5-en'],
+                               'description': 'Configured Phonon ZML model. Empty selects by language.'},
+             'stt_model': string('PyTorch speech-to-text model id. Empty picks the best installed one.'),
              'tts_model': string('Voice model id. Empty picks an installed one that speaks the language.'),
              'voice': string('Voice id (voice_list). Empty picks a default for the model.'),
              'language': string('auto, or a code such as fr or en.'),
@@ -481,14 +487,17 @@ def speech_operations():
              'tts_device': {'type': 'string', 'enum': ['auto', 'cuda', 'cpu']},
              'auto_read': {'type': 'boolean', 'description': 'Read new replies aloud in the window.'},
              'live_dictation': {'type': 'boolean',
-                                'description': 'Show the words in the window while you speak.'}},
+                                'description': 'Show words during PyTorch dictation.'},
+             'live_zml_dictation': {'type': 'boolean',
+                                    'description': 'Show words during Phonon ZML dictation.'}},
             [], {'settings': {'type': 'object', 'description': 'The stored settings.'}},
             cancel=False),
         operation(
             'transcribe', 'Transcribe speech',
-            'Speech to text with Phonon-2 (English) or Parakeet TDT 0.6B v3 (25 languages, French '
-            'included), on the CPU. The model stays loaded for the next request.',
+            'Speech to text with the installed PyTorch models or a locally configured Phonon ZML model. '
+            'The ZML launcher loads the model once per recording and reports its actual device.',
             {'audio': string(SPEECH_FILE, **{'x-cy-kind': 'File'}),
+             'asr_engine': dict(selection),
              'model': string('Speech-to-text model id. Empty uses the settings, then the best '
                              'installed model for the language.', default=''),
              'language': string('Expected language, used only to choose the model: en prefers '
@@ -496,17 +505,20 @@ def speech_operations():
             ['audio'],
             {'text': string('What was said.'), 'model': string('Model used.'),
              'audioSeconds': {'type': 'number'}, 'seconds': {'type': 'number'},
-             'loadSeconds': {'type': 'number'}},
+             'loadSeconds': {'type': 'number', '_optional': True,
+                             'description': 'Model load time when reported by the engine.'},
+             'asrEngine': string('Engine used when selecting ZML.', _optional=True),
+             'placement': {'type': 'object', '_optional': True, 'description': 'Verified ZML output placement.'}},
             progress=True, permissions=['processSpawn']),
         operation(
             'transcribe_live', 'Transcribe while recording',
             'Follow a recording the desktop window is writing (data/inputs/dictation/live-<id>.pcm, '
-            '16-bit mono PCM) and publish DictationPartial events with the text so far, about every '
-            'half second of new speech. Sentences are closed at pauses and their words become '
-            'final; the sentence being spoken may still change. The job ends when the window '
-            'creates <name>.done and returns the whole text. Meant for the window; give a file to '
-            'transcribe instead.',
-            {'stream': string('Name of the live recording in data/inputs/dictation.'),
+            '16-bit mono PCM) and publish DictationPartial events with the text so far. '
+            'Pauses commit sentences and the open sentence can still change. The job ends when '
+            'the window creates <name>.done and returns the whole text. ZML keeps one native '
+            'Phonon session for all windows. Use transcribe for a complete file.',
+            {'asr_engine': dict(selection),
+             'stream': string('Name of the live recording in data/inputs/dictation.'),
              'rate': {'type': 'integer', 'minimum': 8000, 'maximum': 192000,
                       'description': 'Sample rate of the recording.'},
              'model': string('Speech-to-text model id. Empty uses the settings.', default=''),
@@ -515,7 +527,9 @@ def speech_operations():
             ['stream', 'rate'],
             {'text': string('Everything that was said.'), 'model': string('Model used.'),
              'audioSeconds': {'type': 'number'}, 'passes': {'type': 'integer'},
-             'seconds': {'type': 'number'}, 'loadSeconds': {'type': 'number'}},
+             'seconds': {'type': 'number'}, 'loadSeconds': {'type': 'number'},
+             'asrEngine': string('Engine used when selecting ZML.', _optional=True),
+             'placement': {'type': 'object', '_optional': True, 'description': 'Verified ZML output placement.'}},
             progress=True, permissions=['processSpawn']),
         operation(
             'speak', 'Read text aloud',

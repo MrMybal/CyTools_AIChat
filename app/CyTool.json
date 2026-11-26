@@ -1987,6 +1987,10 @@
             "type": "object",
             "description": "Running speech workers."
           },
+          "zml": {
+            "type": "object",
+            "description": "Local Phonon ZML models and deployment state."
+          },
           "settings": {
             "type": "object",
             "description": "Speech settings."
@@ -1996,6 +2000,7 @@
           "engines",
           "models",
           "workers",
+          "zml",
           "settings"
         ],
         "additionalProperties": false
@@ -2015,6 +2020,11 @@
           "id": "workers",
           "type": "Object",
           "description": "Running speech workers."
+        },
+        {
+          "id": "zml",
+          "type": "Object",
+          "description": "Local Phonon ZML models and deployment state."
         },
         {
           "id": "settings",
@@ -2266,9 +2276,26 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "asr_engine": {
+            "type": "string",
+            "enum": [
+              "pytorch",
+              "zml"
+            ]
+          },
+          "stt_zml_model": {
+            "type": "string",
+            "enum": [
+              "",
+              "phonon-2",
+              "phonon-2.5",
+              "phonon-2.5-en"
+            ],
+            "description": "Configured Phonon ZML model. Empty selects by language."
+          },
           "stt_model": {
             "type": "string",
-            "description": "Speech-to-text model id. Empty picks the best installed one."
+            "description": "PyTorch speech-to-text model id. Empty picks the best installed one."
           },
           "tts_model": {
             "type": "string",
@@ -2301,7 +2328,11 @@
           },
           "live_dictation": {
             "type": "boolean",
-            "description": "Show the words in the window while you speak."
+            "description": "Show words during PyTorch dictation."
+          },
+          "live_zml_dictation": {
+            "type": "boolean",
+            "description": "Show words during Phonon ZML dictation."
           }
         },
         "required": [],
@@ -2340,7 +2371,7 @@
     {
       "id": "transcribe",
       "name": "Transcribe speech",
-      "description": "Speech to text with Phonon-2 (English) or Parakeet TDT 0.6B v3 (25 languages, French included), on the CPU. The model stays loaded for the next request.",
+      "description": "Speech to text with the installed PyTorch models or a locally configured Phonon ZML model. The ZML launcher loads the model once per recording and reports its actual device.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2348,6 +2379,16 @@
             "type": "string",
             "description": "Audio file: an absolute path anywhere on this machine, or a name inside data/inputs. WAV, FLAC, OGG or MP3. It is copied for the job and the original is left untouched.",
             "x-cy-kind": "File"
+          },
+          "asr_engine": {
+            "type": "string",
+            "enum": [
+              "",
+              "pytorch",
+              "zml"
+            ],
+            "default": "",
+            "description": "Transcription engine. Empty uses speech_settings."
           },
           "model": {
             "type": "string",
@@ -2383,15 +2424,23 @@
             "type": "number"
           },
           "loadSeconds": {
-            "type": "number"
+            "type": "number",
+            "description": "Model load time when reported by the engine."
+          },
+          "asrEngine": {
+            "type": "string",
+            "description": "Engine used when selecting ZML."
+          },
+          "placement": {
+            "type": "object",
+            "description": "Verified ZML output placement."
           }
         },
         "required": [
           "text",
           "model",
           "audioSeconds",
-          "seconds",
-          "loadSeconds"
+          "seconds"
         ],
         "additionalProperties": false
       },
@@ -2419,7 +2468,17 @@
         {
           "id": "loadSeconds",
           "type": "Value",
-          "description": "loadSeconds"
+          "description": "Model load time when reported by the engine."
+        },
+        {
+          "id": "asrEngine",
+          "type": "Value",
+          "description": "Engine used when selecting ZML."
+        },
+        {
+          "id": "placement",
+          "type": "Object",
+          "description": "Verified ZML output placement."
         }
       ],
       "resourceRequirements": {
@@ -2440,10 +2499,20 @@
     {
       "id": "transcribe_live",
       "name": "Transcribe while recording",
-      "description": "Follow a recording the desktop window is writing (data/inputs/dictation/live-<id>.pcm, 16-bit mono PCM) and publish DictationPartial events with the text so far, about every half second of new speech. Sentences are closed at pauses and their words become final; the sentence being spoken may still change. The job ends when the window creates <name>.done and returns the whole text. Meant for the window; give a file to transcribe instead.",
+      "description": "Follow a recording the desktop window is writing (data/inputs/dictation/live-<id>.pcm, 16-bit mono PCM) and publish DictationPartial events with the text so far. Pauses commit sentences and the open sentence can still change. The job ends when the window creates <name>.done and returns the whole text. ZML keeps one native Phonon session for all windows. Use transcribe for a complete file.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "asr_engine": {
+            "type": "string",
+            "enum": [
+              "",
+              "pytorch",
+              "zml"
+            ],
+            "default": "",
+            "description": "Transcription engine. Empty uses speech_settings."
+          },
           "stream": {
             "type": "string",
             "description": "Name of the live recording in data/inputs/dictation."
@@ -2499,6 +2568,14 @@
           },
           "loadSeconds": {
             "type": "number"
+          },
+          "asrEngine": {
+            "type": "string",
+            "description": "Engine used when selecting ZML."
+          },
+          "placement": {
+            "type": "object",
+            "description": "Verified ZML output placement."
           }
         },
         "required": [
@@ -2541,6 +2618,16 @@
           "id": "loadSeconds",
           "type": "Value",
           "description": "loadSeconds"
+        },
+        {
+          "id": "asrEngine",
+          "type": "Value",
+          "description": "Engine used when selecting ZML."
+        },
+        {
+          "id": "placement",
+          "type": "Object",
+          "description": "Verified ZML output placement."
         }
       ],
       "resourceRequirements": {

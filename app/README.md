@@ -93,7 +93,7 @@ That identity is then used as-is, and an operation it lacks the permission for i
 
 ## Speech
 
-Speech to text and text to speech run in two private environments declared in
+The bundled PyTorch speech engines run in two private environments declared in
 `speech-engines.json` and created by `aichat/speech_env.py` (the `speech_engine_install`
 operation): `runtime/engines/stt` (PyTorch CPU, transformers 5, for `ParakeetForTDT`) and
 `runtime/engines/tts` (PyTorch CUDA 12.8, transformers 4.57, coqui-tts, f5-tts). They are
@@ -126,6 +126,48 @@ loaded.
 Operations: `transcribe`, `transcribe_live`, `speak` (a text, or a stored message of a conversation, cached in
 `data/speech`), `voice_list`, `voice_add`, `voice_delete`, `speech_settings`, `speech_status`,
 `speech_engine_install`, `speech_engine_remove`, `speech_unload`.
+
+### Phonon with ZML
+
+In **Speech settings**, select **Phonon (ZML)** as the transcription engine.
+Choose a configured Phonon model or let AIChat select one for the language.
+The CLI and MCP `transcribe` operation accept `asr_engine: "zml"` for a single
+request. Use `speech_settings` with `asr_engine` and `stt_zml_model` to save
+preferences. PyTorch CPU is the default. Phonon ZML supports the same **Show the
+words while I speak** setting. Enable it for Phonon ZML to warm up one native
+session and follow audio windows until recording stops. Partial and final
+words go into the message box. AIChat stores the live settings for PyTorch and
+ZML separately. ZML defaults to a single transcription after recording.
+
+Set `CYTOOLS_PHONON_ZML_CONFIG` to an absolute JSON path in the environment
+starting AIChat. AIChat reads the same configuration as CyTools Subtitle.
+Each app can use its own configuration and prepared weight copies.
+The configuration contains `python`, `launcher` (the
+`libraries/phonon/transcribe.py` entry point), `probe` (the compiled
+`phonon_asr`), `tokenizer`, `backend` (`cpu` or `cuda`), `expected_pjrt`,
+`expected_device`, and `models` keyed by `phonon-2`, `phonon-2.5` or
+`phonon-2.5-en`, with `encoder` and `tdt` paths for each. All file paths
+are absolute. Live dictation requires a Phonon binary with the `stream-live`
+mode and the matching Python launcher. See the Phonon README in [zml_lib](https://github.com/MrMybal/zml_lib)
+for the native target and conversion commands. The CLI accepts this request
+in its `--params-file`.
+
+```json
+{"audio":"D:/clips/dictee.wav","asr_engine":"zml","model":"phonon-2.5"}
+```
+
+For CUDA, optional `gpu_index` selects which device the scheduler budgets,
+defaulting to index 0. Match it to the device selected by the local CUDA
+environment and `expected_device`. AIChat reserves 4 GiB of RAM for the job's
+worker plus 8 GiB of VRAM on CUDA. The result records the verified PJRT and
+device. Run with a job workspace on a drive other than C: on Windows.
+
+The Windows x64 CLI matched three independent calls to Phonon 2.5 on
+Colab L4, including a 40-second WAV processed in two segments. The
+validation launcher submitted fixture hashes for the remote run. Native
+Windows CUDA inference still needs validation in AIChat. Use
+`libraries/phonon/validate_aichat.py` from zml_lib to compare the AIChat
+CLI with the result of a direct inference on the same audio.
 
 ## Adding a provider
 

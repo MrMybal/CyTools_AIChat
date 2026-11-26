@@ -300,5 +300,8 @@
   "Documentation": "Documentation",
   "Open local manual (F1)": "Ouvrir le manuel local (F1)",
   "Help for current workspace": "Aide du panneau actuel",
-  "The manual opens locally in your browser and works offline.": "Le manuel s’ouvre localement dans le navigateur et fonctionne hors ligne."
+  "The manual opens locally in your browser and works offline.": "Le manuel s’ouvre localement dans le navigateur et fonctionne hors ligne.",
+  "Transcription engine": "Moteur de transcription",
+  "Use a model from CYTOOLS_PHONON_ZML_CONFIG.": "Utilisez un modèle déclaré dans CYTOOLS_PHONON_ZML_CONFIG.",
+  "a configured Phonon ZML model": "un modèle Phonon ZML configuré"
 }
