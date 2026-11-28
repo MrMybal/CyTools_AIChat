@@ -5,12 +5,18 @@ description: Prepare the runtime, engines and optional models.
 section: Guide
 order: 5
 parent: overview
-revision: 9e3247c20a7774f1
+previous: overview#getting-started
+next: guide-lisez-moi#demarrer
+revision: 1cf2a1fc20673611
 ---
 
 ## Start the application {#start}
 
 Open `CyTools_AIChat.exe` on Windows. If the private runtime is missing, follow the installation steps in [Features and installation](doc:guide-readme). Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.
+
+### Install and update with CyInstaller {#cyinstaller-releases}
+
+Get the Windows setup or the Linux .run/.deb from [GitHub Releases](https://github.com/MrMybal/CyTools_AIChat/releases/latest). The complete portable ZIP contains its own updater and runs from a writable folder. Open **Updates** to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data.
 
 ## Engines and models {#models}
 

@@ -5,8 +5,14 @@ description: Identifiez un échec d’installation ou de traitement et conservez
 section: Guide
 order: 70
 parent: overview
-sourceRevision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+sourceRevision: a35ef1fdd59905a3
 ---
+
+## Aucun fournisseur utilisable dans la conversation {#first-check}
+
+Dans **Fournisseurs**, développez la ligne du fournisseur et lisez son diagnostic. Une fois la connexion réparée, resélectionnez-le dans l’en-tête de la conversation et envoyez un court message.
 
 ## Un modèle ou un moteur est indisponible {#installation}
 

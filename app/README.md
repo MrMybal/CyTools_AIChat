@@ -210,7 +210,7 @@ The expected asset is the `.zip` built by `scripts/build_release.py`: an `app/` 
 `CyTool.json` and a `release.json` declaring `runtimeAbi`, and beside it `LICENSE` and
 `LICENCES/`. The updater refuses an archive without its notices and deploys them with `app/`.
 Bump `RUNTIME_ABI` in `aichat/maintenance.py` whenever a release stops being loadable by the
-runtime already installed: it was bumped for 0.1.1, which needs CyToolsCore 0.14.1 in
+runtime already installed: it was bumped for 0.1.1, which needs CyToolsCore 0.14.2 in
 `runtime/python`. Configure the repository in the Updates tab: the Tool never guesses one.
 
 ## Updating an installation and going back
@@ -250,7 +250,7 @@ CyUI: MIT ([upstream license](https://github.com/MrMybal/CyUI/blob/main/LICENSE)
 Windows x64 source installation uses the pinned native platform wheel:
 
 ```powershell
-python -m pip install "cytools-core==0.14.1" --find-links app/packages
+python -m pip install "cytools-core==0.14.2" --find-links app/packages
 ```
 
 The same wheel and SHA-256 are included in `app/packages/native-core.json`.
@@ -274,7 +274,7 @@ No GitHub workflow is required.
 
 ## Shared models with CyModelHub
 
-CyToolsCore 0.14.1 registers the application's detected local models with CyModelHub
+CyToolsCore 0.14.2 registers the application's detected local models with CyModelHub
 in the background at startup. The application can read verified compatible weights at
 their shared paths. Use Options to inspect or refresh the catalogue, or use
 `model_hub_sync_status` and `model_hub_sync` through CLI/MCP. Install CyModelHub separately.

@@ -5,8 +5,14 @@ description: Find a failed installation or operation and preserve useful results
 section: Guide
 order: 70
 parent: overview
-revision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+revision: a35ef1fdd59905a3
 ---
+
+## The conversation has no usable provider {#first-check}
+
+Open **Providers**, expand the provider row, and read its diagnostic. After fixing the connection, pick that provider again in the conversation header and send a short message.
 
 ## A model or engine is unavailable {#installation}
 

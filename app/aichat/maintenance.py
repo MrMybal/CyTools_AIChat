@@ -142,32 +142,8 @@ def check(stream='all'):
 
 
 def check_application(current=None):
-    current = current or settings()
-    installed = current_version()
-    row = {'stream': 'application', 'installed': installed,
-           'repository': current['applicationRepository'], 'available': '',
-           'updateAvailable': False, 'asset': '', 'sizeBytes': 0, 'digest': '', 'notes': ''}
-    if not current['applicationRepository']:
-        row['notes'] = ('No application repository is configured. This Tool does not invent one: '
-                        'set it in Updates if you publish releases of it, otherwise the '
-                        'application stream stays unavailable.')
-        return row
-    release = github('repos/%s/releases/latest' % current['applicationRepository'],
-                     current['applicationRepository'])
-    row['available'] = release.get('tag_name', '')
-    assets = [a for a in release.get('assets', []) if str(a.get('name', '')).endswith('.zip')]
-    if not assets:
-        row['notes'] = ('The latest release publishes no .zip asset. The expected format is a zip '
-                        'holding an app/ directory with CyTool.json at its root.')
-        return row
-    asset = assets[0]
-    row.update(asset=asset['name'], sizeBytes=int(asset.get('size', 0)),
-               digest=str(asset.get('digest', '')),
-               updateAvailable=parse_version(row['available']) > parse_version(installed))
-    if int(asset.get('size', 0)) > MAX_ASSET_BYTES:
-        row['notes'] = 'The published asset is larger than this Tool will download.'
-        row['updateAvailable'] = False
-    return row
+    from cyinstaller_bridge import application_check
+    return application_check()
 
 
 def check_engine(current=None):
@@ -233,46 +209,8 @@ def verify_application_tree(root):
 
 
 def download_application(context, version=''):
-    current = settings()
-    if not current['applicationRepository']:
-        raise CyToolError('NotConfigured',
-                          'Configure the application repository in Updates first. This Tool will '
-                          'not guess a repository to download code from.')
-    path = ('repos/%s/releases/tags/%s' % (current['applicationRepository'], version)
-            if version else 'repos/%s/releases/latest' % current['applicationRepository'])
-    release = github(path, current['applicationRepository'])
-    tag = release.get('tag_name', version)
-    assets = [a for a in release.get('assets', []) if str(a.get('name', '')).endswith('.zip')]
-    if not assets:
-        raise CyToolError('NotFound', 'That release publishes no .zip asset.')
-    asset = assets[0]
-    size = int(asset.get('size', 0))
-    if size > MAX_ASSET_BYTES:
-        raise CyToolError('InvalidArchive', 'The published asset is larger than this Tool will download.')
-    digest = str(asset.get('digest', '') or '').removeprefix('sha256:')
-    context.progress(5, currentStep='Downloading %s' % asset['name'])
-    receipt = DownloadManager(paths.RUNTIME / 'downloads/updates').download(
-        asset['name'], asset['browser_download_url'], sha256=digest or None, size=size or None,
-        revision=tag, cancellation=context.cancellation,
-        progress=lambda n, t: context.progress(min(70, 5 + 65 * n / max(t, 1)),
-                                               currentStep='Downloading %s' % asset['name']))
-    target = staging_path('application')
-    if target.exists():
-        shutil.rmtree(target, ignore_errors=True)
-    context.progress(75, currentStep='Extracting into runtime/updates')
-    safe_extract(receipt['path'], target, budget=MAX_ASSET_BYTES * 4)
-    context.progress(85, currentStep='Verifying the staged application')
-    report = verify_application_tree(target)
-    if not digest:
-        report['digestNote'] = ('The release published no digest, so only its size and contents '
-                                'were checked. A checksum published beside a release is not an '
-                                'independent signature either.')
-    write_json(target / 'staged.json', {'stream': 'application', 'version': report['version'],
-                                        'tag': tag, 'asset': asset['name'], 'sha256': digest,
-                                        'appRoot': report['path'], 'staged': time.time()})
-    context.progress(100, currentStep='Staged and verified')
-    return {'staged': True, 'stream': 'application', 'version': report['version'],
-            'path': str(target), 'report': report}
+    from cyinstaller_bridge import command
+    return command("update", "--download-only")
 
 
 def download_engine(context, version=''):
@@ -353,6 +291,9 @@ def busy(runtime):
 
 
 def apply(context, runtime, stream='application'):
+    if stream == "application":
+        from cyinstaller_bridge import command
+        return command("update", "--apply")
     if stream == 'engine':
         return {'applied': False, 'stream': 'engine', 'version': '', 'backup': '',
                 'restartRequired': False}
@@ -404,6 +345,9 @@ def apply(context, runtime, stream='application'):
 
 
 def rollback(context, runtime, stream='application'):
+    if stream == "application":
+        from cyinstaller_bridge import command
+        return command("rollback")
     if stream == 'engine':
         raise CyToolError('Unsupported',
                           'Engine builds are installed side by side; select the other build in '

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "CyTools_AIChat",
   "logo": "assets/app-logo.png",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "defaultLocale": "en",
   "locales": [
     {
@@ -86,6 +86,8 @@
       "section": "Guide",
       "order": 10,
       "parent": "overview",
+      "previous": "installation#start",
+      "next": "troubleshooting",
       "revision": "3245ec27555941ea",
       "locale": "en",
       "html": "<h2 id=\"cytools-aichat\">CyTools_AIChat<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/cytools-aichat\" aria-label=\"Link to CyTools_AIChat\">#</a></h2><p>A discussion engine: multiple open conversations in tabs, saved on disk, with access to models you already have — Codex, Claude Code, Antigravity, an OpenAI-compatible point of access, Ollama — and local GGUF models to which you can apply LoRA.</p>\n<h2 id=\"demarrer\">Start<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/demarrer\" aria-label=\"Link to Start\">#</a></h2><p>Double-click <code>CyTools_AIChat.exe</code>. No other configuration is needed: no terminal, no JSON to edit.</p>\n<p>The window has four tabs, plus those provided by the CyTools base (journal, model library, advanced operations, options):</p>\n<ul>\n<li>Discussion — the list of your conversations on the left, one tab per open conversation on the right. Choose a provider, optionally a model, write, send.</li>\n<li>Providers — what was found on the machine, and where to enter a API key or a URL.</li>\n<li>Models — the llama.cpp engine, downloadable models and LoRA, and what is currently loaded in memory.</li>\n<li>Updates — application, engine, and weights, three separate streams.</li>\n</ul>\n<p>The interface is in English by default. Options → Language → Français switches it without restarting, and the choice is remembered. You can choose from five themes and set the density (compact or comfortable) in the same place.</p>\n<h2 id=\"choisir-un-fournisseur\">Choose a provider<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/choisir-un-fournisseur\" aria-label=\"Link to Choose a provider\">#</a></h2><p>Two families, and the difference matters:</p>\n<ul>\n<li>Session providers (Codex, Claude Code, Antigravity, OpenCode). They keep their own history; the tool resumes their session on each turn. They use the account you are already logged into in their own program: no key to enter here. The New session provider button starts from zero with them without erasing your transcription.</li>\n<li>Stateless providers (OpenAI-compatible access point, Claude API, Ollama, local model). The tool sends the entire conversation on each turn: what is recorded is the context. The History limit setting allows you to send only the last N messages.</li>\n</ul>\n<p>A API key entered in Providers is sealed with DPAPI for your Windows account. It never appears in a job parameter, in a saved configuration, in an event, or in the log. You can also choose not to save it and export the environment variable that the tab indicates.</p>\n<h2 id=\"utiliser-un-modele-local\">Use a local model<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/utiliser-un-modele-local\" aria-label=\"Link to Use a local model\">#</a></h2><ol>\n<li>Models → Llama.cpp engine → Install. Use CUDA if you have a NVIDIA card, otherwise use CPU.</li>\n<li>In the list below, check the license and then Download a model.</li>\n<li>In the discussion, choose the Local model (llama.cpp) provider and this model.</li>\n</ol>\n<p>A reasoning model (hybrids Qwen3, GPT-OSS) thinks before responding, and this thinking consumes the token budget. The catalog therefore sets Reasoning effort per model; you can change it per conversation. The thinking is displayed separately and is never recorded as a response. If a model exhausts its thinking budget, an error message is displayed and suggests increasing Maximum tokens or setting the effort to &#39;none&#39;.</p>\n<p>The model remains loaded between messages so that the next turn starts immediately. Models → Unload the model frees memory.</p>\n<p>For a LoRA: download another one from the same list, or add a <code>.gguf</code> already present on the machine via the Models / Calcul tab. It then appears in the system prompt and conversation settings with an intensity slider. Changing the intensity acts immediately; changing the list of loaded adapters restarts the local server.</p>\n<h2 id=\"dicter-et-ecouter\">Dictate and listen<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/dicter-et-ecouter\" aria-label=\"Link to Dictate and listen\">#</a></h2><p>The Voice tab installs two environments (approximately 1.6 Go and 7.5 Go, created under <code>runtime/engines</code>), then the models, after acceptance of their license:</p>\n<ul>\n<li>Dictation : Dictate, in the input area, records the microphone and the words write while you speak, with about a half-second delay; the current sentence can still be corrected until the next pause. The message is sent only when you press Send. The first dictation of a session takes a few seconds to start, the time to load the model. Parakeet TDT 0.6B v3 includes French (and 24 other languages); Phonon-2, much lighter, is made for English. Dictation runs on the processor: about 1 second for 20 seconds of speech.</li>\n<li>Read aloud: choose Read aloud on a response, or enable Read responses to hear them as they arrive. Playback begins as soon as the first sentence is ready (about 1.5 seconds once the voice is loaded), while the rest is synthesized. Stop silences playback immediately. Markdown code and formatting are not spoken. XTTS-v2 speaks French and provides 58 studio voices; F5-TTS has French and English versions and always uses a reference voice sample.</li>\n<li>Voice : record or import an excerpt of 6 to 12 seconds ; the words pronounced are recognized by dictation. The language is guessed from the text, or set in the settings.</li>\n</ul>\n<p>XTTS-v2 and F5-TTS are only authorized for non-commercial use, including the audio they produce.</p>\n<h2 id=\"vos-conversations\">Your conversations<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/vos-conversations\" aria-label=\"Link to Your conversations\">#</a></h2><p>The text of messages is selected with the mouse and copied with Ctrl+C; Copy copies an entire message.</p>\n<p>They are in <code>data/conversations/</code>, a JSON readable by conversation. Closing a tab does not delete anything. To remove a conversation, hover over it and click on the trash; to remove several, click on the check next to CONVERSATIONS, check them then Delete. They are moved to <code>data/conversations/deleted/</code>: nothing is erased and nothing is sent elsewhere. An update of the application never touches <code>data/</code>.</p>\n<p>The Copy conversation and Export to Markdown buttons are below the input area; exports go to <code>data/exports/</code>.</p>\n<h2 id=\"quand-quelque-chose-ne-va-pas\">When something goes wrong<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/quand-quelque-chose-ne-va-pas\" aria-label=\"Link to When something goes wrong\">#</a></h2><ul>\n<li>&quot;Choose a provider before sending. &quot; — no provider is selected for this tab.</li>\n<li>A provider is in red in Providers — expand its line: the message says if the executable is missing, the connection to the account, the key, or the server.</li>\n<li><code>Journal de l&#39;application</code> keeps the start, errors, and diagnostics; the text is selectable and copyable. Tokens are masked.</li>\n<li>The local server log is in <code>data/logs/llama-server.log</code>.</li>\n</ul>\n<h2 id=\"mettre-a-jour-revenir-en-arriere\">Update, revert<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/mettre-a-jour-revenir-en-arriere\" aria-label=\"Link to Update, revert\">#</a></h2><p>Since the sources: retrieve the new version, then launch <code>runtime\\python\\Scripts\\python.exe -m pip install -r app\\requirements.txt</code> — it is this command that updates SDK. Since the Updates tab: the archive is verified before being activated, and Restore previous version resets the application and the license files to before. In both directions, <code>data/</code> is never touched.</p>\n",
@@ -133,6 +135,48 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "cytools-aichat",
+          "start": 17,
+          "end": 261
+        },
+        {
+          "anchor": "demarrer",
+          "start": 270,
+          "end": 1121
+        },
+        {
+          "anchor": "choisir-un-fournisseur",
+          "start": 1142,
+          "end": 2016
+        },
+        {
+          "anchor": "utiliser-un-modele-local",
+          "start": 2037,
+          "end": 3139
+        },
+        {
+          "anchor": "dicter-et-ecouter",
+          "start": 3161,
+          "end": 4549
+        },
+        {
+          "anchor": "vos-conversations",
+          "start": 4571,
+          "end": 5186
+        },
+        {
+          "anchor": "quand-quelque-chose-ne-va-pas",
+          "start": 5215,
+          "end": 5625
+        },
+        {
+          "anchor": "mettre-a-jour-revenir-en-arriere",
+          "start": 5643,
+          "end": 6011
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -163,6 +207,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workflow",
+          "start": 192,
+          "end": 610
+        },
+        {
+          "anchor": "requirements",
+          "start": 643,
+          "end": 994
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -180,15 +236,22 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
-      "revision": "9e3247c20a7774f1",
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi#demarrer",
+      "revision": "1cf2a1fc20673611",
       "locale": "en",
-      "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_AIChat.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>Remote providers do not require a GPU. Local GGUF models use the selected llama.cpp CPU or CUDA engine. Dictation and speech synthesis have separate installation steps in Speech; a chat model does not install them.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n<h2 id=\"shared-models\">Shared models with CyModelHub<a class=\"heading-anchor\" href=\"#/en/installation/shared-models\" aria-label=\"Link to Shared models with CyModelHub\">#</a></h2><p>Install <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> separately to share\nmodels on this computer. At startup the application registers the persistent models\nit detects. A compatible, verified model can be used at its existing location.\nOpen <strong>Options → Shared models</strong> to see the last synchronization, review errors\nor refresh the catalogue. Existing models remain usable when the Hub is unavailable.</p>\n<p>Through CLI/MCP, use <code>model_hub_sync_status</code> to read the report, <code>model_hub_sync</code>\nto refresh and <code>model_hub_check</code> to check a model&#39;s availability and integrity.</p>\n",
-      "text": "Start the application # Open CyTools_AIChat.exe on Windows. If the private runtime is missing, follow the installation steps in Features and installation . Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation. Engines and models # Remote providers do not require a GPU. Local GGUF models use the selected llama.cpp CPU or CUDA engine. Dictation and speech synthesis have separate installation steps in Speech; a chat model does not install them. Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings. Storage # Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models. Shared models with CyModelHub # Install CyModelHub separately to share models on this computer. At startup the application registers the persistent models it detects. A compatible, verified model can be used at its existing location. Open Options → Shared models to see the last synchronization, review errors or refresh the catalogue. Existing models remain usable when the Hub is unavailable. Through CLI/MCP, use model_hub_sync_status to read the report, model_hub_sync to refresh and model_hub_check to check a model's availability and integrity.",
+      "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_AIChat.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h3 id=\"cyinstaller-releases\">Install and update with CyInstaller<a class=\"heading-anchor\" href=\"#/en/installation/cyinstaller-releases\" aria-label=\"Link to Install and update with CyInstaller\">#</a></h3><p>Get the Windows setup or the Linux .run/.deb from <a href=\"https://github.com/MrMybal/CyTools_AIChat/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Releases</a>. The complete portable ZIP contains its own updater and runs from a writable folder. Open <strong>Updates</strong> to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>Remote providers do not require a GPU. Local GGUF models use the selected llama.cpp CPU or CUDA engine. Dictation and speech synthesis have separate installation steps in Speech; a chat model does not install them.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n<h2 id=\"shared-models\">Shared models with CyModelHub<a class=\"heading-anchor\" href=\"#/en/installation/shared-models\" aria-label=\"Link to Shared models with CyModelHub\">#</a></h2><p>Install <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> separately to share\nmodels on this computer. At startup the application registers the persistent models\nit detects. A compatible, verified model can be used at its existing location.\nOpen <strong>Options → Shared models</strong> to see the last synchronization, review errors\nor refresh the catalogue. Existing models remain usable when the Hub is unavailable.</p>\n<p>Through CLI/MCP, use <code>model_hub_sync_status</code> to read the report, <code>model_hub_sync</code>\nto refresh and <code>model_hub_check</code> to check a model&#39;s availability and integrity.</p>\n",
+      "text": "Start the application # Open CyTools_AIChat.exe on Windows. If the private runtime is missing, follow the installation steps in Features and installation . Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation. Install and update with CyInstaller # Get the Windows setup or the Linux .run/.deb from GitHub Releases . The complete portable ZIP contains its own updater and runs from a writable folder. Open Updates to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data. Engines and models # Remote providers do not require a GPU. Local GGUF models use the selected llama.cpp CPU or CUDA engine. Dictation and speech synthesis have separate installation steps in Speech; a chat model does not install them. Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings. Storage # Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models. Shared models with CyModelHub # Install CyModelHub separately to share models on this computer. At startup the application registers the persistent models it detects. A compatible, verified model can be used at its existing location. Open Options → Shared models to see the last synchronization, review errors or refresh the catalogue. Existing models remain usable when the Hub is unavailable. Through CLI/MCP, use model_hub_sync_status to read the report, model_hub_sync to refresh and model_hub_check to check a model's availability and integrity.",
       "headings": [
         {
           "id": "start",
           "text": "Start the application",
           "level": 2
+        },
+        {
+          "id": "cyinstaller-releases",
+          "text": "Install and update with CyInstaller",
+          "level": 3
         },
         {
           "id": "models",
@@ -207,11 +270,39 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 24,
+          "end": 282
+        },
+        {
+          "anchor": "cyinstaller-releases",
+          "start": 321,
+          "end": 824
+        },
+        {
+          "anchor": "models",
+          "start": 846,
+          "end": 1299
+        },
+        {
+          "anchor": "storage",
+          "start": 1310,
+          "end": 1549
+        },
+        {
+          "anchor": "shared-models",
+          "start": 1582,
+          "end": 2100
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [
         "#/en/guide-readme",
+        "https://github.com/MrMybal/CyTools_AIChat/releases/latest",
         "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide"
@@ -240,6 +331,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "application",
+          "start": 28,
+          "end": 229
+        },
+        {
+          "anchor": "models",
+          "start": 260,
+          "end": 490
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -276,6 +379,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 69,
+          "end": 3156
+        },
+        {
+          "anchor": "returns",
+          "start": 3167,
+          "end": 4052
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4076,
+          "end": 4256
+        }
       ],
       "languages": [
         "powershell"
@@ -316,6 +436,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 60,
+          "end": 713
+        },
+        {
+          "anchor": "returns",
+          "start": 724,
+          "end": 800
+        },
+        {
+          "anchor": "behaviour",
+          "start": 824,
+          "end": 1014
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -354,6 +491,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 103,
+          "end": 174
+        },
+        {
+          "anchor": "returns",
+          "start": 185,
+          "end": 344
+        },
+        {
+          "anchor": "behaviour",
+          "start": 368,
+          "end": 558
+        }
       ],
       "languages": [
         "powershell"
@@ -394,6 +548,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 45,
+          "end": 302
+        },
+        {
+          "anchor": "returns",
+          "start": 313,
+          "end": 442
+        },
+        {
+          "anchor": "behaviour",
+          "start": 466,
+          "end": 660
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -432,6 +603,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 59,
+          "end": 176
+        },
+        {
+          "anchor": "returns",
+          "start": 187,
+          "end": 265
+        },
+        {
+          "anchor": "behaviour",
+          "start": 289,
+          "end": 477
+        }
       ],
       "languages": [
         "powershell"
@@ -472,6 +660,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 61,
+          "end": 243
+        },
+        {
+          "anchor": "returns",
+          "start": 254,
+          "end": 329
+        },
+        {
+          "anchor": "behaviour",
+          "start": 353,
+          "end": 541
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -510,6 +715,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 112,
+          "end": 443
+        },
+        {
+          "anchor": "returns",
+          "start": 454,
+          "end": 530
+        },
+        {
+          "anchor": "behaviour",
+          "start": 554,
+          "end": 751
+        }
       ],
       "languages": [
         "powershell"
@@ -550,6 +772,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 34,
+          "end": 97
+        },
+        {
+          "anchor": "returns",
+          "start": 108,
+          "end": 223
+        },
+        {
+          "anchor": "behaviour",
+          "start": 247,
+          "end": 434
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -588,6 +827,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 104,
+          "end": 227
+        },
+        {
+          "anchor": "returns",
+          "start": 238,
+          "end": 315
+        },
+        {
+          "anchor": "behaviour",
+          "start": 339,
+          "end": 527
+        }
       ],
       "languages": [
         "powershell"
@@ -628,6 +884,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 94,
+          "end": 211
+        },
+        {
+          "anchor": "returns",
+          "start": 222,
+          "end": 343
+        },
+        {
+          "anchor": "behaviour",
+          "start": 367,
+          "end": 557
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -666,6 +939,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 88,
+          "end": 201
+        },
+        {
+          "anchor": "returns",
+          "start": 212,
+          "end": 721
+        },
+        {
+          "anchor": "behaviour",
+          "start": 745,
+          "end": 935
+        }
       ],
       "languages": [
         "powershell"
@@ -706,6 +996,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 69,
+          "end": 186
+        },
+        {
+          "anchor": "returns",
+          "start": 197,
+          "end": 378
+        },
+        {
+          "anchor": "behaviour",
+          "start": 402,
+          "end": 584
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -744,6 +1051,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 49,
+          "end": 147
+        },
+        {
+          "anchor": "returns",
+          "start": 158,
+          "end": 262
+        },
+        {
+          "anchor": "behaviour",
+          "start": 286,
+          "end": 470
+        }
       ],
       "languages": [
         "powershell"
@@ -784,6 +1108,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 96,
+          "end": 317
+        },
+        {
+          "anchor": "returns",
+          "start": 328,
+          "end": 427
+        },
+        {
+          "anchor": "behaviour",
+          "start": 451,
+          "end": 650
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -822,6 +1163,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 106,
+          "end": 200
+        },
+        {
+          "anchor": "returns",
+          "start": 211,
+          "end": 286
+        },
+        {
+          "anchor": "behaviour",
+          "start": 310,
+          "end": 503
+        }
       ],
       "languages": [
         "powershell"
@@ -862,6 +1220,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 89,
+          "end": 194
+        },
+        {
+          "anchor": "returns",
+          "start": 205,
+          "end": 302
+        },
+        {
+          "anchor": "behaviour",
+          "start": 326,
+          "end": 507
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -900,6 +1275,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 85,
+          "end": 257
+        },
+        {
+          "anchor": "returns",
+          "start": 268,
+          "end": 1301
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1325,
+          "end": 1499
+        }
       ],
       "languages": [
         "powershell"
@@ -940,6 +1332,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 108,
+          "end": 225
+        },
+        {
+          "anchor": "returns",
+          "start": 236,
+          "end": 369
+        },
+        {
+          "anchor": "behaviour",
+          "start": 393,
+          "end": 582
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -978,6 +1387,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 168,
+          "end": 479
+        },
+        {
+          "anchor": "returns",
+          "start": 490,
+          "end": 567
+        },
+        {
+          "anchor": "behaviour",
+          "start": 591,
+          "end": 784
+        }
       ],
       "languages": [
         "powershell"
@@ -1018,6 +1444,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 115,
+          "end": 358
+        },
+        {
+          "anchor": "returns",
+          "start": 369,
+          "end": 432
+        },
+        {
+          "anchor": "behaviour",
+          "start": 456,
+          "end": 634
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1056,6 +1499,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 87,
+          "end": 154
+        },
+        {
+          "anchor": "returns",
+          "start": 165,
+          "end": 375
+        },
+        {
+          "anchor": "behaviour",
+          "start": 399,
+          "end": 579
+        }
       ],
       "languages": [
         "powershell"
@@ -1096,6 +1556,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 52,
+          "end": 119
+        },
+        {
+          "anchor": "returns",
+          "start": 130,
+          "end": 375
+        },
+        {
+          "anchor": "behaviour",
+          "start": 399,
+          "end": 585
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1134,6 +1611,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 40,
+          "end": 95
+        },
+        {
+          "anchor": "returns",
+          "start": 106,
+          "end": 211
+        },
+        {
+          "anchor": "behaviour",
+          "start": 235,
+          "end": 419
+        }
       ],
       "languages": [
         "powershell"
@@ -1174,6 +1668,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 71,
+          "end": 188
+        },
+        {
+          "anchor": "returns",
+          "start": 199,
+          "end": 265
+        },
+        {
+          "anchor": "behaviour",
+          "start": 289,
+          "end": 471
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1212,6 +1723,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 77,
+          "end": 435
+        },
+        {
+          "anchor": "returns",
+          "start": 446,
+          "end": 513
+        },
+        {
+          "anchor": "behaviour",
+          "start": 537,
+          "end": 719
+        }
       ],
       "languages": [
         "powershell"
@@ -1252,6 +1780,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 84,
+          "end": 201
+        },
+        {
+          "anchor": "returns",
+          "start": 212,
+          "end": 399
+        },
+        {
+          "anchor": "behaviour",
+          "start": 423,
+          "end": 609
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1290,6 +1835,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 74,
+          "end": 191
+        },
+        {
+          "anchor": "returns",
+          "start": 202,
+          "end": 324
+        },
+        {
+          "anchor": "behaviour",
+          "start": 348,
+          "end": 534
+        }
       ],
       "languages": [
         "powershell"
@@ -1330,6 +1892,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 248,
+          "end": 1239
+        },
+        {
+          "anchor": "returns",
+          "start": 1250,
+          "end": 1639
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1663,
+          "end": 1834
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1368,6 +1947,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 324,
+          "end": 541
+        },
+        {
+          "anchor": "returns",
+          "start": 552,
+          "end": 1022
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1046,
+          "end": 1243
+        }
       ],
       "languages": [
         "powershell"
@@ -1408,6 +2004,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 88,
+          "end": 186
+        },
+        {
+          "anchor": "returns",
+          "start": 197,
+          "end": 308
+        },
+        {
+          "anchor": "behaviour",
+          "start": 332,
+          "end": 523
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1446,6 +2059,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 86,
+          "end": 700
+        },
+        {
+          "anchor": "returns",
+          "start": 711,
+          "end": 782
+        },
+        {
+          "anchor": "behaviour",
+          "start": 806,
+          "end": 992
+        }
       ],
       "languages": [
         "powershell"
@@ -1486,6 +2116,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 143,
+          "end": 260
+        },
+        {
+          "anchor": "returns",
+          "start": 271,
+          "end": 486
+        },
+        {
+          "anchor": "behaviour",
+          "start": 510,
+          "end": 694
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1524,6 +2171,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 69,
+          "end": 186
+        },
+        {
+          "anchor": "returns",
+          "start": 197,
+          "end": 274
+        },
+        {
+          "anchor": "behaviour",
+          "start": 298,
+          "end": 482
+        }
       ],
       "languages": [
         "powershell"
@@ -1564,6 +2228,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 453,
+          "end": 879
+        },
+        {
+          "anchor": "returns",
+          "start": 890,
+          "end": 1196
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1220,
+          "end": 1401
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1602,6 +2283,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 166,
+          "end": 651
+        },
+        {
+          "anchor": "returns",
+          "start": 662,
+          "end": 908
+        },
+        {
+          "anchor": "behaviour",
+          "start": 932,
+          "end": 1108
+        }
       ],
       "languages": [
         "powershell"
@@ -1642,6 +2340,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 118,
+          "end": 250
+        },
+        {
+          "anchor": "returns",
+          "start": 261,
+          "end": 513
+        },
+        {
+          "anchor": "behaviour",
+          "start": 537,
+          "end": 717
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1680,6 +2395,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 98,
+          "end": 229
+        },
+        {
+          "anchor": "returns",
+          "start": 240,
+          "end": 317
+        },
+        {
+          "anchor": "behaviour",
+          "start": 341,
+          "end": 514
+        }
       ],
       "languages": [
         "powershell"
@@ -1720,6 +2452,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 94,
+          "end": 283
+        },
+        {
+          "anchor": "returns",
+          "start": 294,
+          "end": 516
+        },
+        {
+          "anchor": "behaviour",
+          "start": 540,
+          "end": 716
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1758,6 +2507,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 62,
+          "end": 194
+        },
+        {
+          "anchor": "returns",
+          "start": 205,
+          "end": 416
+        },
+        {
+          "anchor": "behaviour",
+          "start": 440,
+          "end": 623
+        }
       ],
       "languages": [
         "powershell"
@@ -1798,6 +2564,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 83,
+          "end": 398
+        },
+        {
+          "anchor": "returns",
+          "start": 409,
+          "end": 487
+        },
+        {
+          "anchor": "behaviour",
+          "start": 511,
+          "end": 697
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1836,6 +2619,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 145,
+          "end": 651
+        },
+        {
+          "anchor": "returns",
+          "start": 662,
+          "end": 790
+        },
+        {
+          "anchor": "behaviour",
+          "start": 814,
+          "end": 989
+        }
       ],
       "languages": [
         "powershell"
@@ -1876,6 +2676,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 71,
+          "end": 128
+        },
+        {
+          "anchor": "returns",
+          "start": 139,
+          "end": 291
+        },
+        {
+          "anchor": "behaviour",
+          "start": 315,
+          "end": 498
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1914,6 +2731,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 111,
+          "end": 228
+        },
+        {
+          "anchor": "returns",
+          "start": 239,
+          "end": 316
+        },
+        {
+          "anchor": "behaviour",
+          "start": 340,
+          "end": 516
+        }
       ],
       "languages": [
         "powershell"
@@ -1973,6 +2807,38 @@
         "code-2-L1",
         "code-3-L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cli",
+          "start": 15,
+          "end": 350
+        },
+        {
+          "anchor": "mcp",
+          "start": 357,
+          "end": 562
+        },
+        {
+          "anchor": "task-files",
+          "start": 576,
+          "end": 780
+        },
+        {
+          "anchor": "operations",
+          "start": 794,
+          "end": 1450
+        },
+        {
+          "anchor": "native-communication",
+          "start": 1474,
+          "end": 2458
+        },
+        {
+          "anchor": "local-mcp-access",
+          "start": 2478,
+          "end": 4188
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2031,10 +2897,12 @@
       "description": "Chat with connected agent CLIs, HTTP providers or a local GGUF model. Keep separate conversations in tabs and add dictation or spoken replies when their engines are installed.",
       "section": "Guide",
       "order": 0,
-      "revision": "e7ee9f5b725e991b",
+      "previous": "",
+      "next": "installation#start",
+      "revision": "24a84891136d46c6",
       "locale": "en",
-      "html": "<p>Chat with connected agent CLIs, HTTP providers or a local GGUF model. Keep separate conversations in tabs and add dictation or spoken replies when their engines are installed.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><ol>\n<li>Open Providers and run detection. Select a provider that is installed and authenticated, or configure its API connection.</li>\n<li>For a local model, install the CPU or CUDA engine and compatible weights from Models. Check the selected provider and model in the conversation header.</li>\n<li>Create a conversation tab, enter a message and send it. Use cancellation to stop a reply; export the conversation when you need a separate copy.</li>\n</ol>\n<p><a href=\"#/en/guide-lisez-moi\">Read the user guide</a>.</p>\n<h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/settings\">Settings and saved configurations</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
-      "text": "Chat with connected agent CLIs, HTTP providers or a local GGUF model. Keep separate conversations in tabs and add dictation or spoken replies when their engines are installed. Getting started # Open Providers and run detection. Select a provider that is installed and authenticated, or configure its API connection. For a local model, install the CPU or CUDA engine and compatible weights from Models. Check the selected provider and model in the conversation header. Create a conversation tab, enter a message and send it. Use cancellation to stop a reply; export the conversation when you need a separate copy. Read the user guide . Choose a topic # Installation and models Settings and saved configurations Troubleshooting Automation and API",
+      "html": "<p>Chat with connected agent CLIs, HTTP providers or a local GGUF model. Keep separate conversations in tabs and add dictation or spoken replies when their engines are installed.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><p>Work through this sequence with a short or disposable example before running a large job.</p>\n<ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Connect a provider</strong><p>Open Providers and run detection. Select a provider that is installed and authenticated, or configure its API connection.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The provider is available in the conversation selector.</p>\n</div><details class=\"step-troubleshooting\"><summary>If this step fails</summary><div><p>Check the provider’s status in <strong>Providers</strong>. Sign in with that provider’s own application if it requires an account.</p>\n</div></details></li><li><strong class=\"step-title\">Choose the model</strong><p>For a local model, install the CPU or CUDA engine and compatible weights from Models. Check the selected provider and model in the conversation header.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The conversation header shows the provider and model that will answer.</p>\n</div><details class=\"step-troubleshooting\"><summary>If this step fails</summary><div><p>For llama.cpp, verify that the engine and the selected model are installed.</p>\n</div></details></li><li><strong class=\"step-title\">Send a test message</strong><p>Create a conversation tab, enter a message and send it. Use cancellation to stop a reply; export the conversation when you need a separate copy.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>A reply appears in the conversation. You can stop generation or export the conversation.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"First workflow\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Connect a provider</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Choose the model</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Send a test message</tspan></text></svg><figcaption>First workflow</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Read the diagram explanation</summary><p>See what comes before the first result.</p><p>Elements: Connect a provider · Choose the model · Send a test message</p><ol><li>Connect a provider → Choose the model</li><li>Choose the model → Send a test message</li></ol></details></figure><p><a href=\"#/en/guide-lisez-moi\">Read the user guide</a>.</p>\n<h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/settings\">Settings and saved configurations</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
+      "text": "Chat with connected agent CLIs, HTTP providers or a local GGUF model. Keep separate conversations in tabs and add dictation or spoken replies when their engines are installed. Getting started # Work through this sequence with a short or disposable example before running a large job. Connect a provider Open Providers and run detection. Select a provider that is installed and authenticated, or configure its API connection. Expected result The provider is available in the conversation selector. If this step fails Check the provider’s status in Providers . Sign in with that provider’s own application if it requires an account. Choose the model For a local model, install the CPU or CUDA engine and compatible weights from Models. Check the selected provider and model in the conversation header. Expected result The conversation header shows the provider and model that will answer. If this step fails For llama.cpp, verify that the engine and the selected model are installed. Send a test message Create a conversation tab, enter a message and send it. Use cancellation to stop a reply; export the conversation when you need a separate copy. Expected result A reply appears in the conversation. You can stop generation or export the conversation. Connect a provider Choose the model Send a test message First workflow Read the diagram explanation See what comes before the first result. Elements: Connect a provider · Choose the model · Send a test message Connect a provider → Choose the model Choose the model → Send a test message Read the user guide . Choose a topic # Installation and models Settings and saved configurations Troubleshooting Automation and API",
       "headings": [
         {
           "id": "getting-started",
@@ -2048,6 +2916,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 194,
+          "end": 1560
+        },
+        {
+          "anchor": "topics",
+          "start": 1578,
+          "end": 1670
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2080,7 +2960,7 @@
         "assets/1cccd57923c91925.png"
       ],
       "links": [],
-      "kind": "media"
+      "kind": "guide"
     },
     {
       "id": "settings",
@@ -2111,6 +2991,23 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "appearance",
+          "start": 13,
+          "end": 208
+        },
+        {
+          "anchor": "configurations",
+          "start": 225,
+          "end": 618
+        },
+        {
+          "anchor": "help",
+          "start": 637,
+          "end": 848
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2124,11 +3021,18 @@
       "section": "Guide",
       "order": 70,
       "parent": "overview",
-      "revision": "098183211ad5bb4f",
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "revision": "a35ef1fdd59905a3",
       "locale": "en",
-      "html": "<h2 id=\"installation\">A model or engine is unavailable<a class=\"heading-anchor\" href=\"#/en/troubleshooting/installation\" aria-label=\"Link to A model or engine is unavailable\">#</a></h2><p>Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying.</p>\n<h2 id=\"jobs\">A job fails or takes too long<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to A job fails or takes too long\">#</a></h2><p>Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files.</p>\n<h2 id=\"outputs\">Keep the output<a class=\"heading-anchor\" href=\"#/en/troubleshooting/outputs\" aria-label=\"Link to Keep the output\">#</a></h2><p>Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.</p>\n",
-      "text": "A model or engine is unavailable # Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying. A job fails or takes too long # Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files. Keep the output # Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.",
+      "html": "<h2 id=\"first-check\">The conversation has no usable provider<a class=\"heading-anchor\" href=\"#/en/troubleshooting/first-check\" aria-label=\"Link to The conversation has no usable provider\">#</a></h2><p>Open <strong>Providers</strong>, expand the provider row, and read its diagnostic. After fixing the connection, pick that provider again in the conversation header and send a short message.</p>\n<h2 id=\"installation\">A model or engine is unavailable<a class=\"heading-anchor\" href=\"#/en/troubleshooting/installation\" aria-label=\"Link to A model or engine is unavailable\">#</a></h2><p>Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying.</p>\n<h2 id=\"jobs\">A job fails or takes too long<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to A job fails or takes too long\">#</a></h2><p>Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files.</p>\n<h2 id=\"outputs\">Keep the output<a class=\"heading-anchor\" href=\"#/en/troubleshooting/outputs\" aria-label=\"Link to Keep the output\">#</a></h2><p>Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.</p>\n",
+      "text": "The conversation has no usable provider # Open Providers , expand the provider row, and read its diagnostic. After fixing the connection, pick that provider again in the conversation header and send a short message. A model or engine is unavailable # Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying. A job fails or takes too long # Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files. Keep the output # Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.",
       "headings": [
+        {
+          "id": "first-check",
+          "text": "The conversation has no usable provider",
+          "level": 2
+        },
         {
           "id": "installation",
           "text": "A model or engine is unavailable",
@@ -2146,6 +3050,28 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 42,
+          "end": 215
+        },
+        {
+          "anchor": "installation",
+          "start": 251,
+          "end": 504
+        },
+        {
+          "anchor": "jobs",
+          "start": 537,
+          "end": 843
+        },
+        {
+          "anchor": "outputs",
+          "start": 862,
+          "end": 1094
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2159,6 +3085,8 @@
       "section": "Guide",
       "order": 10,
       "parent": "overview",
+      "previous": "installation#start",
+      "next": "troubleshooting",
       "sourceRevision": "3245ec27555941ea",
       "locale": "fr",
       "html": "<h2 id=\"cytools-aichat\">CyTools_AIChat<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/cytools-aichat\" aria-label=\"Lien vers CyTools_AIChat\">#</a></h2><p>Un moteur de discussion : plusieurs conversations ouvertes en onglets, gardées sur le disque, avec les modèles auxquels vous avez déjà accès — Codex, Claude Code, Antigravity, un point d&#39;accès OpenAI-compatible, Ollama — et avec des modèles GGUF locaux auxquels vous pouvez appliquer des LoRA.</p>\n<h2 id=\"demarrer\">Démarrer<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/demarrer\" aria-label=\"Lien vers Démarrer\">#</a></h2><p>Double-cliquez <strong><code>CyTools_AIChat.exe</code></strong>. Rien d&#39;autre à configurer : pas de terminal, pas de JSON à éditer.</p>\n<p>La fenêtre a quatre onglets, plus ceux fournis par le socle CyTools (journal, bibliothèque de modèles, opérations avancées, options) :</p>\n<ul>\n<li><strong>Discussion</strong> — la liste de vos conversations à gauche, un onglet par conversation ouverte à droite. Choisissez un fournisseur, éventuellement un modèle, écrivez, envoyez.</li>\n<li><strong>Fournisseurs</strong> — ce qui a été trouvé sur la machine, et où saisir une clé API ou une URL.</li>\n<li><strong>Modèles</strong> — le moteur llama.cpp, les modèles et les LoRA téléchargeables, et ce qui est chargé en mémoire en ce moment.</li>\n<li><strong>Mises à jour</strong> — application, moteur et poids, trois flux séparés.</li>\n</ul>\n<p>L&#39;interface est en anglais par défaut. <strong>Options → Language → Français</strong> la bascule sans redémarrer, et le choix est conservé. Le thème (cinq au choix) et la densité (compacte ou confortable) se règlent au même endroit.</p>\n<h2 id=\"choisir-un-fournisseur\">Choisir un fournisseur<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/choisir-un-fournisseur\" aria-label=\"Lien vers Choisir un fournisseur\">#</a></h2><p>Deux familles, et la différence compte :</p>\n<ul>\n<li><strong>Fournisseurs à session</strong> (Codex, Claude Code, Antigravity, OpenCode). Ils gardent l&#39;historique de leur côté ; l&#39;outil reprend leur session à chaque tour. Ils utilisent le compte auquel vous êtes déjà connecté dans leur propre programme : aucune clé à saisir ici. Le bouton <strong>Nouvelle session fournisseur</strong> repart de zéro chez eux sans effacer votre transcription.</li>\n<li><strong>Fournisseurs sans état</strong> (point d&#39;accès OpenAI-compatible, Claude API, Ollama, modèle local). L&#39;outil leur renvoie toute la conversation à chaque tour : ce qui est enregistré <em>est</em> le contexte. Le réglage <strong>Limite d&#39;historique</strong> permet de n&#39;envoyer que les N derniers messages.</li>\n</ul>\n<p>Une clé API saisie dans <strong>Fournisseurs</strong> est scellée avec DPAPI pour votre compte Windows. Elle n&#39;apparaît jamais dans un paramètre de job, dans une configuration enregistrée, dans un évènement ni dans le journal. Vous pouvez aussi ne rien enregistrer et exporter la variable d&#39;environnement que l&#39;onglet indique.</p>\n<h2 id=\"utiliser-un-modele-local\">Utiliser un modèle local<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/utiliser-un-modele-local\" aria-label=\"Lien vers Utiliser un modèle local\">#</a></h2><ol>\n<li><strong>Modèles → moteur llama.cpp → Installer.</strong> Prenez CUDA si vous avez une carte NVIDIA, sinon CPU.</li>\n<li>Dans la liste en dessous, cochez la licence puis <strong>Télécharger</strong> un modèle.</li>\n<li>Dans la discussion, choisissez le fournisseur <strong>Local model (llama.cpp)</strong> et ce modèle.</li>\n</ol>\n<p>Un modèle de raisonnement (les hybrides Qwen3, GPT-OSS) réfléchit avant de répondre, et cette réflexion consomme le budget de jetons. Le catalogue règle donc <strong>Effort de raisonnement</strong> par modèle ; vous pouvez le changer par conversation. La réflexion s&#39;affiche à part et n&#39;est jamais enregistrée comme réponse. Si un modèle épuise son budget à réfléchir, le message d&#39;erreur le dit et propose d&#39;augmenter <em>Jetons maximum</em> ou de mettre l&#39;effort à « none ».</p>\n<p>Le modèle reste chargé entre les messages pour que le tour suivant démarre tout de suite. <strong>Modèles → Décharger le modèle</strong> libère la mémoire.</p>\n<p>Pour un <strong>LoRA</strong> : téléchargez-en un depuis la même liste, ou ajoutez un <code>.gguf</code> déjà présent sur la machine par l&#39;onglet <em>Modèles / calcul</em>. Il apparaît ensuite dans <em>Invite système et réglages</em> de la conversation, avec un curseur d&#39;intensité. Changer l&#39;intensité agit immédiatement ; changer la liste des adaptateurs chargés redémarre le serveur local.</p>\n<h2 id=\"dicter-et-ecouter\">Dicter et écouter<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/dicter-et-ecouter\" aria-label=\"Lien vers Dicter et écouter\">#</a></h2><p>L&#39;onglet <strong>Voix</strong> installe deux environnements (environ 1,6 Go et 7,5 Go, créés sous <code>runtime/engines</code>), puis les modèles, après acceptation de leur licence :</p>\n<ul>\n<li><strong>Dictée</strong> : <em>Dicter</em>, dans la zone de saisie, enregistre le micro et les mots s&#39;écrivent pendant que vous parlez, avec environ une demi-seconde de retard ; la phrase en cours peut encore se corriger jusqu&#39;à la pause suivante. Le message n&#39;est envoyé que lorsque vous appuyez sur <em>Envoyer</em>. La première dictée d&#39;une session met quelques secondes à démarrer, le temps de charger le modèle. Parakeet TDT 0.6B v3 comprend le français (et 24 autres langues) ; Phonon-2, beaucoup plus léger, est fait pour l&#39;anglais. La dictée tourne sur le processeur : environ 1 seconde pour 20 secondes de parole.</li>\n<li><strong>Lecture</strong> : <em>Lire à voix haute</em> sur une réponse, ou la case <em>Lire les réponses</em> pour les entendre au fil de l&#39;eau. La lecture commence dès que la première phrase est prête (environ 1,5 s une fois la voix chargée) pendant que la suite se fabrique ; <em>Arrêter</em> coupe le son aussitôt. Le Markdown (code, liens, mise en forme) n&#39;est pas lu. XTTS-v2 parle français et propose 58 voix de studio ; F5-TTS existe en version française et anglaise et imite toujours un extrait de voix.</li>\n<li><strong>Voix</strong> : enregistrez ou importez un extrait de 6 à 12 secondes ; les mots prononcés sont retrouvés par la dictée. La langue est devinée d&#39;après le texte, ou fixée dans les réglages.</li>\n</ul>\n<p>XTTS-v2 et F5-TTS ne sont autorisés que pour un usage non commercial, y compris pour l&#39;audio qu&#39;ils produisent.</p>\n<h2 id=\"vos-conversations\">Vos conversations<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/vos-conversations\" aria-label=\"Lien vers Vos conversations\">#</a></h2><p>Le texte des messages se sélectionne à la souris et se copie avec Ctrl+C ; <em>Copier</em> copie un message entier.</p>\n<p>Elles sont dans <code>data/conversations/</code>, un fichier JSON lisible par conversation. Fermer un onglet ne supprime rien. Pour retirer une conversation, survolez-la et cliquez sur la corbeille ; pour en retirer plusieurs, cliquez sur la coche à côté de CONVERSATIONS, cochez-les puis <strong>Supprimer</strong>. Elles sont déplacées dans <code>data/conversations/deleted/</code> : rien n&#39;est effacé et rien n&#39;est envoyé ailleurs. Une mise à jour de l&#39;application ne touche jamais <code>data/</code>.</p>\n<p>Les boutons <strong>Copier la conversation</strong> et <strong>Exporter en Markdown</strong> sont sous la zone de saisie ; les exports arrivent dans <code>data/exports/</code>.</p>\n<h2 id=\"quand-quelque-chose-ne-va-pas\">Quand quelque chose ne va pas<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/quand-quelque-chose-ne-va-pas\" aria-label=\"Lien vers Quand quelque chose ne va pas\">#</a></h2><ul>\n<li><strong>« Choisissez un fournisseur avant d&#39;envoyer. »</strong> — aucun fournisseur n&#39;est sélectionné pour cet onglet.</li>\n<li><strong>Un fournisseur est en rouge dans Fournisseurs</strong> — dépliez sa ligne : le message dit s&#39;il manque l&#39;exécutable, la connexion au compte, la clé ou le serveur.</li>\n<li><strong><code>Journal de l&#39;application</code></strong> garde le démarrage, les erreurs et les diagnostics ; le texte est sélectionnable et copiable. Les jetons y sont masqués.</li>\n<li>Le journal du serveur local est dans <code>data/logs/llama-server.log</code>.</li>\n</ul>\n<h2 id=\"mettre-a-jour-revenir-en-arriere\">Mettre à jour, revenir en arrière<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/mettre-a-jour-revenir-en-arriere\" aria-label=\"Lien vers Mettre à jour, revenir en arrière\">#</a></h2><p>Depuis les sources : récupérez la nouvelle version, puis lancez <code>runtime\\python\\Scripts\\python.exe -m pip install -r app\\requirements.txt</code> — c&#39;est cette commande qui met le SDK à niveau. Depuis l&#39;onglet <strong>Mises à jour</strong> : l&#39;archive est vérifiée avant d&#39;être activée, et <em>Restaurer la version précédente</em> remet l&#39;application et les fichiers de licence d&#39;avant. Dans les deux sens, <code>data/</code> n&#39;est jamais touché.</p>\n",
@@ -2206,6 +3134,48 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "cytools-aichat",
+          "start": 17,
+          "end": 310
+        },
+        {
+          "anchor": "demarrer",
+          "start": 322,
+          "end": 1215
+        },
+        {
+          "anchor": "choisir-un-fournisseur",
+          "start": 1241,
+          "end": 2219
+        },
+        {
+          "anchor": "utiliser-un-modele-local",
+          "start": 2247,
+          "end": 3432
+        },
+        {
+          "anchor": "dicter-et-ecouter",
+          "start": 3453,
+          "end": 4954
+        },
+        {
+          "anchor": "vos-conversations",
+          "start": 4975,
+          "end": 5664
+        },
+        {
+          "anchor": "quand-quelque-chose-ne-va-pas",
+          "start": 5697,
+          "end": 6164
+        },
+        {
+          "anchor": "mettre-a-jour-revenir-en-arriere",
+          "start": 6201,
+          "end": 6599
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2237,6 +3207,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workflow",
+          "start": 256,
+          "end": 735
+        },
+        {
+          "anchor": "requirements",
+          "start": 764,
+          "end": 1192
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2255,15 +3237,22 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
-      "sourceRevision": "9e3247c20a7774f1",
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi#demarrer",
+      "sourceRevision": "1cf2a1fc20673611",
       "locale": "fr",
-      "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_AIChat.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>Les fournisseurs distants ne nécessitent pas de GPU. Les modèles GGUF locaux utilisent le moteur llama.cpp CPU ou CUDA choisi. La dictée et la synthèse vocale s’installent séparément dans Speech ; installer un modèle de discussion ne les installe pas.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n<h2 id=\"shared-models\">Modèles partagés avec CyModelHub<a class=\"heading-anchor\" href=\"#/fr/installation/shared-models\" aria-label=\"Lien vers Modèles partagés avec CyModelHub\">#</a></h2><p>Installez <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> séparément pour partager\nles modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles\npersistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son\nemplacement actuel. Ouvrez <strong>Options → Modèles partagés</strong> pour consulter la dernière\nsynchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants\nrestent utilisables si le Hub est indisponible.</p>\n<p>Dans la CLI ou via MCP, utilisez <code>model_hub_sync_status</code> pour consulter le résultat,\n<code>model_hub_sync</code> pour actualiser et <code>model_hub_check</code> pour vérifier la disponibilité\net l’intégrité d’un modèle.</p>\n",
-      "text": "Démarrer l’application # Ouvrez CyTools_AIChat.exe sous Windows. Si l’environnement privé manque, suivez Fonctions et installation . Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable. Moteurs et modèles # Les fournisseurs distants ne nécessitent pas de GPU. Les modèles GGUF locaux utilisent le moteur llama.cpp CPU ou CUDA choisi. La dictée et la synthèse vocale s’installent séparément dans Speech ; installer un modèle de discussion ne les installe pas. Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération. Stockage # Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants. Modèles partagés avec CyModelHub # Installez CyModelHub séparément pour partager les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son emplacement actuel. Ouvrez Options → Modèles partagés pour consulter la dernière synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants restent utilisables si le Hub est indisponible. Dans la CLI ou via MCP, utilisez model_hub_sync_status pour consulter le résultat, model_hub_sync pour actualiser et model_hub_check pour vérifier la disponibilité et l’intégrité d’un modèle.",
+      "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_AIChat.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h3 id=\"cyinstaller-releases\">Installer et mettre à jour avec CyInstaller<a class=\"heading-anchor\" href=\"#/fr/installation/cyinstaller-releases\" aria-label=\"Lien vers Installer et mettre à jour avec CyInstaller\">#</a></h3><p>Les installateurs Windows et Linux .run/.deb sont disponibles via <a href=\"https://github.com/MrMybal/CyTools_AIChat/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">les releases GitHub</a>. Le ZIP portable complet contient son moteur de mise à jour et fonctionne dans un dossier accessible en écriture. Ouvrez <strong>Mises à jour</strong> pour utiliser CyInstaller dans cette copie. Le moteur vérifie les téléchargements GitHub en HTTPS avec SHA-256. Le paquet Debian passe par APT et stocke les données de travail dans le dossier XDG de l’utilisateur. Pour le premier passage à CyInstaller, utilisez un dossier distinct et conservez une sauvegarde externe des données.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>Les fournisseurs distants ne nécessitent pas de GPU. Les modèles GGUF locaux utilisent le moteur llama.cpp CPU ou CUDA choisi. La dictée et la synthèse vocale s’installent séparément dans Speech ; installer un modèle de discussion ne les installe pas.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n<h2 id=\"shared-models\">Modèles partagés avec CyModelHub<a class=\"heading-anchor\" href=\"#/fr/installation/shared-models\" aria-label=\"Lien vers Modèles partagés avec CyModelHub\">#</a></h2><p>Installez <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> séparément pour partager\nles modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles\npersistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son\nemplacement actuel. Ouvrez <strong>Options → Modèles partagés</strong> pour consulter la dernière\nsynchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants\nrestent utilisables si le Hub est indisponible.</p>\n<p>Dans la CLI ou via MCP, utilisez <code>model_hub_sync_status</code> pour consulter le résultat,\n<code>model_hub_sync</code> pour actualiser et <code>model_hub_check</code> pour vérifier la disponibilité\net l’intégrité d’un modèle.</p>\n",
+      "text": "Démarrer l’application # Ouvrez CyTools_AIChat.exe sous Windows. Si l’environnement privé manque, suivez Fonctions et installation . Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable. Installer et mettre à jour avec CyInstaller # Les installateurs Windows et Linux .run/.deb sont disponibles via les releases GitHub . Le ZIP portable complet contient son moteur de mise à jour et fonctionne dans un dossier accessible en écriture. Ouvrez Mises à jour pour utiliser CyInstaller dans cette copie. Le moteur vérifie les téléchargements GitHub en HTTPS avec SHA-256. Le paquet Debian passe par APT et stocke les données de travail dans le dossier XDG de l’utilisateur. Pour le premier passage à CyInstaller, utilisez un dossier distinct et conservez une sauvegarde externe des données. Moteurs et modèles # Les fournisseurs distants ne nécessitent pas de GPU. Les modèles GGUF locaux utilisent le moteur llama.cpp CPU ou CUDA choisi. La dictée et la synthèse vocale s’installent séparément dans Speech ; installer un modèle de discussion ne les installe pas. Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération. Stockage # Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants. Modèles partagés avec CyModelHub # Installez CyModelHub séparément pour partager les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son emplacement actuel. Ouvrez Options → Modèles partagés pour consulter la dernière synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants restent utilisables si le Hub est indisponible. Dans la CLI ou via MCP, utilisez model_hub_sync_status pour consulter le résultat, model_hub_sync pour actualiser et model_hub_check pour vérifier la disponibilité et l’intégrité d’un modèle.",
       "headings": [
         {
           "id": "start",
           "text": "Démarrer l’application",
           "level": 2
+        },
+        {
+          "id": "cyinstaller-releases",
+          "text": "Installer et mettre à jour avec CyInstaller",
+          "level": 3
         },
         {
           "id": "models",
@@ -2282,15 +3271,43 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 25,
+          "end": 278
+        },
+        {
+          "anchor": "cyinstaller-releases",
+          "start": 325,
+          "end": 876
+        },
+        {
+          "anchor": "models",
+          "start": 898,
+          "end": 1424
+        },
+        {
+          "anchor": "storage",
+          "start": 1436,
+          "end": 1675
+        },
+        {
+          "anchor": "shared-models",
+          "start": 1711,
+          "end": 2329
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [
         "#/fr/guide-readme",
+        "https://github.com/MrMybal/CyTools_AIChat/releases/latest",
         "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide",
-      "revision": "efe091af24f7"
+      "revision": "9d72c11240e7"
     },
     {
       "id": "licenses",
@@ -2316,6 +3333,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "application",
+          "start": 31,
+          "end": 243
+        },
+        {
+          "anchor": "models",
+          "start": 274,
+          "end": 545
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2353,6 +3382,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 77,
+          "end": 3695
+        },
+        {
+          "anchor": "returns",
+          "start": 3706,
+          "end": 4687
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4712,
+          "end": 4902
+        }
       ],
       "languages": [
         "powershell"
@@ -2394,6 +3440,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 64,
+          "end": 773
+        },
+        {
+          "anchor": "returns",
+          "start": 784,
+          "end": 858
+        },
+        {
+          "anchor": "behaviour",
+          "start": 883,
+          "end": 1079
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2433,6 +3496,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 124,
+          "end": 212
+        },
+        {
+          "anchor": "returns",
+          "start": 223,
+          "end": 405
+        },
+        {
+          "anchor": "behaviour",
+          "start": 430,
+          "end": 626
+        }
       ],
       "languages": [
         "powershell"
@@ -2474,6 +3554,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 55,
+          "end": 355
+        },
+        {
+          "anchor": "returns",
+          "start": 366,
+          "end": 495
+        },
+        {
+          "anchor": "behaviour",
+          "start": 520,
+          "end": 718
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2513,6 +3610,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 80,
+          "end": 200
+        },
+        {
+          "anchor": "returns",
+          "start": 211,
+          "end": 293
+        },
+        {
+          "anchor": "behaviour",
+          "start": 318,
+          "end": 512
+        }
       ],
       "languages": [
         "powershell"
@@ -2554,6 +3668,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 71,
+          "end": 290
+        },
+        {
+          "anchor": "returns",
+          "start": 301,
+          "end": 377
+        },
+        {
+          "anchor": "behaviour",
+          "start": 402,
+          "end": 596
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2593,6 +3724,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 141,
+          "end": 504
+        },
+        {
+          "anchor": "returns",
+          "start": 515,
+          "end": 595
+        },
+        {
+          "anchor": "behaviour",
+          "start": 620,
+          "end": 823
+        }
       ],
       "languages": [
         "powershell"
@@ -2634,6 +3782,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 40,
+          "end": 120
+        },
+        {
+          "anchor": "returns",
+          "start": 131,
+          "end": 269
+        },
+        {
+          "anchor": "behaviour",
+          "start": 294,
+          "end": 487
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2673,6 +3838,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 131,
+          "end": 296
+        },
+        {
+          "anchor": "returns",
+          "start": 307,
+          "end": 388
+        },
+        {
+          "anchor": "behaviour",
+          "start": 413,
+          "end": 607
+        }
       ],
       "languages": [
         "powershell"
@@ -2714,6 +3896,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 110,
+          "end": 230
+        },
+        {
+          "anchor": "returns",
+          "start": 241,
+          "end": 388
+        },
+        {
+          "anchor": "behaviour",
+          "start": 413,
+          "end": 607
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2753,6 +3952,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 106,
+          "end": 228
+        },
+        {
+          "anchor": "returns",
+          "start": 239,
+          "end": 827
+        },
+        {
+          "anchor": "behaviour",
+          "start": 852,
+          "end": 1052
+        }
       ],
       "languages": [
         "powershell"
@@ -2794,6 +4010,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 85,
+          "end": 205
+        },
+        {
+          "anchor": "returns",
+          "start": 216,
+          "end": 422
+        },
+        {
+          "anchor": "behaviour",
+          "start": 447,
+          "end": 635
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2833,6 +4066,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 64,
+          "end": 170
+        },
+        {
+          "anchor": "returns",
+          "start": 181,
+          "end": 305
+        },
+        {
+          "anchor": "behaviour",
+          "start": 330,
+          "end": 520
+        }
       ],
       "languages": [
         "powershell"
@@ -2874,6 +4124,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 115,
+          "end": 360
+        },
+        {
+          "anchor": "returns",
+          "start": 371,
+          "end": 484
+        },
+        {
+          "anchor": "behaviour",
+          "start": 509,
+          "end": 712
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2913,6 +4180,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 106,
+          "end": 206
+        },
+        {
+          "anchor": "returns",
+          "start": 217,
+          "end": 297
+        },
+        {
+          "anchor": "behaviour",
+          "start": 322,
+          "end": 519
+        }
       ],
       "languages": [
         "powershell"
@@ -2954,6 +4238,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 108,
+          "end": 229
+        },
+        {
+          "anchor": "returns",
+          "start": 240,
+          "end": 349
+        },
+        {
+          "anchor": "behaviour",
+          "start": 374,
+          "end": 561
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2993,6 +4294,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 97,
+          "end": 302
+        },
+        {
+          "anchor": "returns",
+          "start": 313,
+          "end": 1461
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1486,
+          "end": 1670
+        }
       ],
       "languages": [
         "powershell"
@@ -3034,6 +4352,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 149,
+          "end": 269
+        },
+        {
+          "anchor": "returns",
+          "start": 280,
+          "end": 427
+        },
+        {
+          "anchor": "behaviour",
+          "start": 452,
+          "end": 647
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3073,6 +4408,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 189,
+          "end": 515
+        },
+        {
+          "anchor": "returns",
+          "start": 526,
+          "end": 611
+        },
+        {
+          "anchor": "behaviour",
+          "start": 636,
+          "end": 835
+        }
       ],
       "languages": [
         "powershell"
@@ -3114,6 +4466,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 126,
+          "end": 405
+        },
+        {
+          "anchor": "returns",
+          "start": 416,
+          "end": 486
+        },
+        {
+          "anchor": "behaviour",
+          "start": 511,
+          "end": 701
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3153,6 +4522,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 105,
+          "end": 189
+        },
+        {
+          "anchor": "returns",
+          "start": 200,
+          "end": 442
+        },
+        {
+          "anchor": "behaviour",
+          "start": 467,
+          "end": 659
+        }
       ],
       "languages": [
         "powershell"
@@ -3194,6 +4580,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 63,
+          "end": 147
+        },
+        {
+          "anchor": "returns",
+          "start": 158,
+          "end": 463
+        },
+        {
+          "anchor": "behaviour",
+          "start": 488,
+          "end": 680
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3233,6 +4636,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 65,
+          "end": 141
+        },
+        {
+          "anchor": "returns",
+          "start": 152,
+          "end": 284
+        },
+        {
+          "anchor": "behaviour",
+          "start": 309,
+          "end": 499
+        }
       ],
       "languages": [
         "powershell"
@@ -3274,6 +4694,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 87,
+          "end": 207
+        },
+        {
+          "anchor": "returns",
+          "start": 218,
+          "end": 294
+        },
+        {
+          "anchor": "behaviour",
+          "start": 319,
+          "end": 507
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3313,6 +4750,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 100,
+          "end": 519
+        },
+        {
+          "anchor": "returns",
+          "start": 530,
+          "end": 607
+        },
+        {
+          "anchor": "behaviour",
+          "start": 632,
+          "end": 820
+        }
       ],
       "languages": [
         "powershell"
@@ -3354,6 +4808,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 83,
+          "end": 203
+        },
+        {
+          "anchor": "returns",
+          "start": 214,
+          "end": 431
+        },
+        {
+          "anchor": "behaviour",
+          "start": 456,
+          "end": 648
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3393,6 +4864,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 75,
+          "end": 195
+        },
+        {
+          "anchor": "returns",
+          "start": 206,
+          "end": 334
+        },
+        {
+          "anchor": "behaviour",
+          "start": 359,
+          "end": 551
+        }
       ],
       "languages": [
         "powershell"
@@ -3434,6 +4922,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 284,
+          "end": 1415
+        },
+        {
+          "anchor": "returns",
+          "start": 1426,
+          "end": 1867
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1892,
+          "end": 2073
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3473,6 +4978,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 365,
+          "end": 605
+        },
+        {
+          "anchor": "returns",
+          "start": 616,
+          "end": 1126
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1151,
+          "end": 1358
+        }
       ],
       "languages": [
         "powershell"
@@ -3514,6 +5036,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 96,
+          "end": 202
+        },
+        {
+          "anchor": "returns",
+          "start": 213,
+          "end": 334
+        },
+        {
+          "anchor": "behaviour",
+          "start": 359,
+          "end": 556
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3553,6 +5092,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 102,
+          "end": 843
+        },
+        {
+          "anchor": "returns",
+          "start": 854,
+          "end": 930
+        },
+        {
+          "anchor": "behaviour",
+          "start": 955,
+          "end": 1147
+        }
       ],
       "languages": [
         "powershell"
@@ -3594,6 +5150,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 178,
+          "end": 298
+        },
+        {
+          "anchor": "returns",
+          "start": 309,
+          "end": 564
+        },
+        {
+          "anchor": "behaviour",
+          "start": 589,
+          "end": 779
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3633,6 +5206,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 108,
+          "end": 228
+        },
+        {
+          "anchor": "returns",
+          "start": 239,
+          "end": 339
+        },
+        {
+          "anchor": "behaviour",
+          "start": 364,
+          "end": 554
+        }
       ],
       "languages": [
         "powershell"
@@ -3674,6 +5264,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 516,
+          "end": 1025
+        },
+        {
+          "anchor": "returns",
+          "start": 1036,
+          "end": 1369
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1394,
+          "end": 1585
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3713,6 +5320,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 170,
+          "end": 701
+        },
+        {
+          "anchor": "returns",
+          "start": 712,
+          "end": 985
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1010,
+          "end": 1196
+        }
       ],
       "languages": [
         "powershell"
@@ -3754,6 +5378,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 138,
+          "end": 279
+        },
+        {
+          "anchor": "returns",
+          "start": 290,
+          "end": 569
+        },
+        {
+          "anchor": "behaviour",
+          "start": 594,
+          "end": 786
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3793,6 +5434,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 107,
+          "end": 247
+        },
+        {
+          "anchor": "returns",
+          "start": 258,
+          "end": 345
+        },
+        {
+          "anchor": "behaviour",
+          "start": 370,
+          "end": 553
+        }
       ],
       "languages": [
         "powershell"
@@ -3834,6 +5492,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 111,
+          "end": 329
+        },
+        {
+          "anchor": "returns",
+          "start": 340,
+          "end": 594
+        },
+        {
+          "anchor": "behaviour",
+          "start": 619,
+          "end": 805
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3873,6 +5548,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 75,
+          "end": 216
+        },
+        {
+          "anchor": "returns",
+          "start": 227,
+          "end": 451
+        },
+        {
+          "anchor": "behaviour",
+          "start": 476,
+          "end": 671
+        }
       ],
       "languages": [
         "powershell"
@@ -3914,6 +5606,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 95,
+          "end": 438
+        },
+        {
+          "anchor": "returns",
+          "start": 449,
+          "end": 542
+        },
+        {
+          "anchor": "behaviour",
+          "start": 567,
+          "end": 759
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3953,6 +5662,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 188,
+          "end": 755
+        },
+        {
+          "anchor": "returns",
+          "start": 766,
+          "end": 908
+        },
+        {
+          "anchor": "behaviour",
+          "start": 933,
+          "end": 1118
+        }
       ],
       "languages": [
         "powershell"
@@ -3994,6 +5720,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 87,
+          "end": 160
+        },
+        {
+          "anchor": "returns",
+          "start": 171,
+          "end": 345
+        },
+        {
+          "anchor": "behaviour",
+          "start": 370,
+          "end": 559
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -4033,6 +5776,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 119,
+          "end": 239
+        },
+        {
+          "anchor": "returns",
+          "start": 250,
+          "end": 335
+        },
+        {
+          "anchor": "behaviour",
+          "start": 360,
+          "end": 546
+        }
       ],
       "languages": [
         "powershell"
@@ -4093,6 +5853,38 @@
         "code-2-L1",
         "code-3-L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cli",
+          "start": 20,
+          "end": 368
+        },
+        {
+          "anchor": "mcp",
+          "start": 375,
+          "end": 591
+        },
+        {
+          "anchor": "task-files",
+          "start": 614,
+          "end": 850
+        },
+        {
+          "anchor": "operations",
+          "start": 864,
+          "end": 1520
+        },
+        {
+          "anchor": "native-communication",
+          "start": 1544,
+          "end": 2653
+        },
+        {
+          "anchor": "local-mcp-access",
+          "start": 2672,
+          "end": 4550
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -4152,10 +5944,12 @@
       "description": "Discutez avec des agents en ligne de commande, des fournisseurs HTTP ou un modèle GGUF local. Gardez plusieurs conversations en onglets et ajoutez la dictée ou la lecture des réponses lorsque les moteurs correspondants sont instal",
       "section": "Guide",
       "order": 0,
-      "sourceRevision": "e7ee9f5b725e991b",
+      "previous": "",
+      "next": "installation#start",
+      "sourceRevision": "24a84891136d46c6",
       "locale": "fr",
-      "html": "<p>Discutez avec des agents en ligne de commande, des fournisseurs HTTP ou un modèle GGUF local. Gardez plusieurs conversations en onglets et ajoutez la dictée ou la lecture des réponses lorsque les moteurs correspondants sont installés.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><ol>\n<li>Ouvrez Providers et lancez la détection. Sélectionnez un fournisseur installé et connecté, ou configurez sa connexion API.</li>\n<li>Pour un modèle local, installez le moteur CPU ou CUDA et des poids compatibles dans Models. Vérifiez le fournisseur et le modèle sélectionnés dans l’en-tête de la conversation.</li>\n<li>Créez un onglet de conversation, saisissez un message et envoyez-le. Utilisez l’annulation pour arrêter une réponse ; exportez la conversation pour en conserver une copie séparée.</li>\n</ol>\n<p><a href=\"#/fr/guide-lisez-moi\">Lire le guide d’utilisation</a>.</p>\n<h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/settings\">Réglages et configurations enregistrées</a></li>\n<li><a href=\"#/fr/troubleshooting\">Résoudre un problème</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
-      "text": "Discutez avec des agents en ligne de commande, des fournisseurs HTTP ou un modèle GGUF local. Gardez plusieurs conversations en onglets et ajoutez la dictée ou la lecture des réponses lorsque les moteurs correspondants sont installés. Premiers pas # Ouvrez Providers et lancez la détection. Sélectionnez un fournisseur installé et connecté, ou configurez sa connexion API. Pour un modèle local, installez le moteur CPU ou CUDA et des poids compatibles dans Models. Vérifiez le fournisseur et le modèle sélectionnés dans l’en-tête de la conversation. Créez un onglet de conversation, saisissez un message et envoyez-le. Utilisez l’annulation pour arrêter une réponse ; exportez la conversation pour en conserver une copie séparée. Lire le guide d’utilisation . Choisir une rubrique # Installation et modèles Réglages et configurations enregistrées Résoudre un problème Automatisation et API",
+      "html": "<p>Discutez avec des agents en ligne de commande, des fournisseurs HTTP ou un modèle GGUF local. Gardez plusieurs conversations en onglets et ajoutez la dictée ou la lecture des réponses lorsque les moteurs correspondants sont installés.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><p>Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitement important.</p>\n<ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Connecter un fournisseur</strong><p>Ouvrez Providers et lancez la détection. Sélectionnez un fournisseur installé et connecté, ou configurez sa connexion API.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>Le fournisseur devient disponible dans le sélecteur de la conversation.</p>\n</div><details class=\"step-troubleshooting\"><summary>Si cette étape échoue</summary><div><p>Consultez son état dans <strong>Fournisseurs</strong>. Si un compte est nécessaire, connectez-vous dans l’application du fournisseur.</p>\n</div></details></li><li><strong class=\"step-title\">Choisir le modèle</strong><p>Pour un modèle local, installez le moteur CPU ou CUDA et des poids compatibles dans Models. Vérifiez le fournisseur et le modèle sélectionnés dans l’en-tête de la conversation.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>L’en-tête de la conversation indique le fournisseur et le modèle qui répondront.</p>\n</div><details class=\"step-troubleshooting\"><summary>Si cette étape échoue</summary><div><p>Pour llama.cpp, vérifiez que le moteur et le modèle choisi sont installés.</p>\n</div></details></li><li><strong class=\"step-title\">Envoyer un message d’essai</strong><p>Créez un onglet de conversation, saisissez un message et envoyez-le. Utilisez l’annulation pour arrêter une réponse ; exportez la conversation pour en conserver une copie séparée.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>Une réponse apparaît. Vous pouvez arrêter la génération ou exporter la conversation.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"Premier parcours\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Connecter un fournisseur</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Choisir le modèle</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Envoyer un message d’essai</tspan></text></svg><figcaption>Premier parcours</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Lire l’explication du schéma</summary><p>Visualisez les étapes qui précèdent le premier résultat.</p><p>Éléments: Connecter un fournisseur · Choisir le modèle · Envoyer un message d’essai</p><ol><li>Connecter un fournisseur → Choisir le modèle</li><li>Choisir le modèle → Envoyer un message d’essai</li></ol></details></figure><p><a href=\"#/fr/guide-lisez-moi\">Lire le guide d’utilisation</a>.</p>\n<h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/settings\">Réglages et configurations enregistrées</a></li>\n<li><a href=\"#/fr/troubleshooting\">Résoudre un problème</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
+      "text": "Discutez avec des agents en ligne de commande, des fournisseurs HTTP ou un modèle GGUF local. Gardez plusieurs conversations en onglets et ajoutez la dictée ou la lecture des réponses lorsque les moteurs correspondants sont installés. Premiers pas # Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitement important. Connecter un fournisseur Ouvrez Providers et lancez la détection. Sélectionnez un fournisseur installé et connecté, ou configurez sa connexion API. Résultat attendu Le fournisseur devient disponible dans le sélecteur de la conversation. Si cette étape échoue Consultez son état dans Fournisseurs . Si un compte est nécessaire, connectez-vous dans l’application du fournisseur. Choisir le modèle Pour un modèle local, installez le moteur CPU ou CUDA et des poids compatibles dans Models. Vérifiez le fournisseur et le modèle sélectionnés dans l’en-tête de la conversation. Résultat attendu L’en-tête de la conversation indique le fournisseur et le modèle qui répondront. Si cette étape échoue Pour llama.cpp, vérifiez que le moteur et le modèle choisi sont installés. Envoyer un message d’essai Créez un onglet de conversation, saisissez un message et envoyez-le. Utilisez l’annulation pour arrêter une réponse ; exportez la conversation pour en conserver une copie séparée. Résultat attendu Une réponse apparaît. Vous pouvez arrêter la génération ou exporter la conversation. Connecter un fournisseur Choisir le modèle Envoyer un message d’essai Premier parcours Lire l’explication du schéma Visualisez les étapes qui précèdent le premier résultat. Éléments: Connecter un fournisseur · Choisir le modèle · Envoyer un message d’essai Connecter un fournisseur → Choisir le modèle Choisir le modèle → Envoyer un message d’essai Lire le guide d’utilisation . Choisir une rubrique # Installation et modèles Réglages et configurations enregistrées Résoudre un problème Automatisation et API",
       "headings": [
         {
           "id": "getting-started",
@@ -4169,6 +5963,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 250,
+          "end": 1797
+        },
+        {
+          "anchor": "topics",
+          "start": 1821,
+          "end": 1927
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -4180,7 +5986,7 @@
         "#/fr/operations"
       ],
       "kind": "guide",
-      "revision": "7f66a573b0aa"
+      "revision": "86bffb620aed"
     },
     {
       "id": "screenshots",
@@ -4202,7 +6008,7 @@
         "assets/1cccd57923c91925.png"
       ],
       "links": [],
-      "kind": "media",
+      "kind": "guide",
       "revision": "7f9e6f63501c"
     },
     {
@@ -4234,6 +6040,23 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "appearance",
+          "start": 12,
+          "end": 231
+        },
+        {
+          "anchor": "configurations",
+          "start": 257,
+          "end": 723
+        },
+        {
+          "anchor": "help",
+          "start": 744,
+          "end": 971
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -4248,11 +6071,18 @@
       "section": "Guide",
       "order": 70,
       "parent": "overview",
-      "sourceRevision": "098183211ad5bb4f",
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "sourceRevision": "a35ef1fdd59905a3",
       "locale": "fr",
-      "html": "<h2 id=\"installation\">Un modèle ou un moteur est indisponible<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/installation\" aria-label=\"Lien vers Un modèle ou un moteur est indisponible\">#</a></h2><p>Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer.</p>\n<h2 id=\"jobs\">Un traitement échoue ou dure trop longtemps<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Un traitement échoue ou dure trop longtemps\">#</a></h2><p>Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers.</p>\n<h2 id=\"outputs\">Conserver la sortie<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/outputs\" aria-label=\"Lien vers Conserver la sortie\">#</a></h2><p>Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.</p>\n",
-      "text": "Un modèle ou un moteur est indisponible # Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer. Un traitement échoue ou dure trop longtemps # Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers. Conserver la sortie # Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.",
+      "html": "<h2 id=\"first-check\">Aucun fournisseur utilisable dans la conversation<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/first-check\" aria-label=\"Lien vers Aucun fournisseur utilisable dans la conversation\">#</a></h2><p>Dans <strong>Fournisseurs</strong>, développez la ligne du fournisseur et lisez son diagnostic. Une fois la connexion réparée, resélectionnez-le dans l’en-tête de la conversation et envoyez un court message.</p>\n<h2 id=\"installation\">Un modèle ou un moteur est indisponible<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/installation\" aria-label=\"Lien vers Un modèle ou un moteur est indisponible\">#</a></h2><p>Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer.</p>\n<h2 id=\"jobs\">Un traitement échoue ou dure trop longtemps<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Un traitement échoue ou dure trop longtemps\">#</a></h2><p>Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers.</p>\n<h2 id=\"outputs\">Conserver la sortie<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/outputs\" aria-label=\"Lien vers Conserver la sortie\">#</a></h2><p>Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.</p>\n",
+      "text": "Aucun fournisseur utilisable dans la conversation # Dans Fournisseurs , développez la ligne du fournisseur et lisez son diagnostic. Une fois la connexion réparée, resélectionnez-le dans l’en-tête de la conversation et envoyez un court message. Un modèle ou un moteur est indisponible # Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer. Un traitement échoue ou dure trop longtemps # Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers. Conserver la sortie # Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.",
       "headings": [
+        {
+          "id": "first-check",
+          "text": "Aucun fournisseur utilisable dans la conversation",
+          "level": 2
+        },
         {
           "id": "installation",
           "text": "Un modèle ou un moteur est indisponible",
@@ -4270,12 +6100,34 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 52,
+          "end": 243
+        },
+        {
+          "anchor": "installation",
+          "start": 286,
+          "end": 558
+        },
+        {
+          "anchor": "jobs",
+          "start": 605,
+          "end": 941
+        },
+        {
+          "anchor": "outputs",
+          "start": 964,
+          "end": 1219
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [],
       "kind": "guide",
-      "revision": "b8429b595585"
+      "revision": "8769f3954808"
     },
     {
       "id": "python-create-runtime-create-runtime",
@@ -4302,6 +6154,18 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "signature",
+          "start": 138,
+          "end": 190
+        },
+        {
+          "anchor": "returns",
+          "start": 201,
+          "end": 277
+        }
       ],
       "languages": [
         "python"
@@ -4336,6 +6200,18 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "signature",
+          "start": 166,
+          "end": 220
+        },
+        {
+          "anchor": "returns",
+          "start": 230,
+          "end": 316
+        }
       ],
       "languages": [
         "python"

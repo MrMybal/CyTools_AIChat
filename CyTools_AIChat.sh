@@ -17,6 +17,9 @@
 # register the server path, or use a provider that needs no local engine.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ "$ROOT" = "/opt/cy.tool.aichat" ]; then
+    exec "$ROOT/runtime/python/bin/python" "$ROOT/app/cyinstaller_debian.py" "$@"
+fi
 PYTHON="$ROOT/runtime/python/bin/python"
 if [ ! -x "$PYTHON" ]; then
     echo "The private runtime is missing: $PYTHON" >&2

@@ -160,46 +160,8 @@ def draw_check():
 
 
 def draw_application(interface, state):
-    staged = state.get('staged') or {}
-    job = _jobs.get('download') or _jobs.get('apply') or _jobs.get('rollback')
-    if active(job):
-        progress = job.get('progress') or {}
-        percent = progress.get('percent')
-        room = imgui.get_frame_height() + cyui.dp(2) + imgui.get_style().item_spacing.x
-        cyui.progress_bar(min(1.0, float(percent) / 100.0) if percent else -1.0,
-                          (imgui.get_content_region_avail().x - room, imgui.get_frame_height()),
-                          '%s  %s' % (tr(job['state']), tr(progress.get('currentStep', ''))))
-        imgui.same_line()
-        if cyui.icon_button(cyui.icon.close, tr('Cancel')):
-            try:
-                interface.runtime.cancel(interface.actor, job['jobId'])
-            except CyToolError:
-                pass
-        return
-    if staged.get('version'):
-        cyui.callout('success', '%s %s (%s)' % (tr('Staged and verified:'), staged['version'],
-                                                   staged.get('asset', '')))
-    else:
-        cyui.text_faint(tr('Nothing is staged. A download is verified in runtime/updates before it '
-                           'can be applied.'))
-    cyui.space(2)
-    if cyui.icon_text_button(cyui.icon.download, tr('Download and verify') + '###download-update'):
-        start(interface, 'download', 'update_download', {'stream': 'application'})
-    imgui.same_line()
-    with cyui.scoped_disabled(not staged.get('version')):
-        if cyui.icon_text_button(cyui.icon.check, tr('Apply the staged update') + '###apply-update',
-                                 'primary' if staged.get('version') else 'secondary'):
-            start(interface, 'apply', 'update_apply', {'stream': 'application'})
-    imgui.same_line()
-    applied = state.get('lastApplied') or {}
-    with cyui.scoped_disabled(not applied.get('backup')):
-        if cyui.icon_text_button(cyui.icon.undo, tr('Roll back') + '###rollback'):
-            start(interface, 'rollback', 'update_rollback', {'stream': 'application'})
-    if applied.get('backup'):
-        cyui.text_faint('%s %s  ·  %s' % (tr('Kept previous version:'),
-                                          applied.get('previousVersion', ''), applied['backup']))
-    if state.get('backups'):
-        cyui.text_faint(tr('Backups: ') + ', '.join(state['backups'][-4:]))
+    from cyinstaller_bridge import draw
+    draw(tr)
 
 
 def draw_weights():
