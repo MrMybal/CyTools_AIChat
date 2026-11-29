@@ -80,7 +80,7 @@ La dictée remplit le message sans l’envoyer. Des moteurs vocaux locaux facult
 
 ## Installation
 
-La version applicative publiée est pour **Windows x64**. Le ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
+Les releases proposent des versions **Windows x64** et **Linux x64**. Chaque ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
 
 1. [Téléchargez CyTools AIChat 0.2.6](https://github.com/MrMybal/CyTools_AIChat/releases/download/v0.2.6/CyTools_AIChat-0.2.6-win-x64-portable.zip).
 2. Extrayez le ZIP complet dans un dossier accessible en écriture. Gardez `app/` et `runtime/` à côté du lanceur.
@@ -88,7 +88,7 @@ La version applicative publiée est pour **Windows x64**. Le ZIP portable inclut
 
 Aucun Python système n’est nécessaire pour ouvrir le portable. L’installation depuis les sources et certains moteurs facultatifs nécessitent des outils supplémentaires comme Git. Conservez le dossier complet ; l’exécutable seul ou le ZIP de mise à jour `app` ne constitue pas une installation complète.
 
-Windows x64 est la plateforme testée. Les modèles GGUF locaux utilisent le moteur llama.cpp compatible, sur CPU ou CUDA. Les fournisseurs distants nécessitent leur propre client installé et authentifié ou leur compte. OpenCode et les API payantes n’ont pas tous été exécutés. Un lanceur Linux existe, sans validation.
+Le lanceur fourni a été vérifié sous Windows x64 et Ubuntu 24.04 avec WSL 2. Les modèles GGUF locaux utilisent le moteur llama.cpp compatible, sur CPU ou CUDA. Les fournisseurs distants nécessitent leur propre client installé et authentifié ou leur compte. OpenCode et les API payantes n’ont pas tous été exécutés.
 
 ### Mises à jour et données
 
@@ -195,8 +195,6 @@ runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_
 
 Exportez les résultats voulus avant `cy_finish_task`. Le nettoyage préserve les entrées
 originales, modèles installés, conversations et documents de projet persistants.
-Cette mise à jour est validée sur Windows x64 ; les builds natifs Linux/macOS restent
-à vérifier sur leur plateforme.
 
 ## Modèles partagés avec CyModelHub
 

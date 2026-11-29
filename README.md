@@ -80,7 +80,7 @@ Dictation writes into the message box without sending it. Optional local speech 
 
 ## Installation
 
-The published application build is **Windows x64**. The portable ZIP includes its private Python runtime and base UI/media dependencies. Models and optional heavy engines are separate downloads.
+Releases include builds for **Windows x64** and **Linux x64**. Each portable ZIP includes its private Python runtime and base UI/media dependencies. Models and optional heavy engines are separate downloads.
 
 1. [Download CyTools AIChat 0.2.6](https://github.com/MrMybal/CyTools_AIChat/releases/download/v0.2.6/CyTools_AIChat-0.2.6-win-x64-portable.zip).
 2. Extract the complete ZIP into a writable folder. Keep `app/` and `runtime/` beside the launcher.
@@ -88,7 +88,7 @@ The published application build is **Windows x64**. The portable ZIP includes it
 
 No machine Python is needed just to open the portable application. Source setup and some optional engine installers require additional tools such as Git. Keep the full release folder; the standalone `.exe` or an `app` update ZIP alone is not a complete installation.
 
-Windows x64 is the tested platform. Local GGUF models use the compatible llama.cpp CPU or CUDA engine. Remote providers need their own installed/authenticated client or account. OpenCode and paid provider APIs were not all exercised. Linux has a launcher but is unvalidated.
+The packaged launcher was checked on Windows x64 and Ubuntu 24.04 under WSL 2. Local GGUF models use the compatible llama.cpp CPU or CUDA engine. Remote providers need their own installed/authenticated client or account. OpenCode and paid provider APIs were not all exercised.
 
 ### Updates and data
 
@@ -194,8 +194,7 @@ runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_
 ```
 
 Export wanted task files before `cy_finish_task`. Task cleanup preserves original inputs,
-installed models, conversations and persistent project documents. Windows x64 is the
-validated platform for this update; Linux/macOS native builds require target validation.
+installed models, conversations and persistent project documents.
 
 ## Shared models with CyModelHub
 
