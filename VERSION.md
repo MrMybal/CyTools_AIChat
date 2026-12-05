@@ -1,5 +1,9 @@
 # CyTools AIChat — version notes
 
+## 0.2.7
+
+MCP Code Mode and on-demand documentation. [GitHub Releases](https://github.com/MrMybal/CyTools_AIChat/releases/latest).
+
 ## 0.2.5
 
 Register detected local models with CyModelHub on startup and reuse verified shared paths.
